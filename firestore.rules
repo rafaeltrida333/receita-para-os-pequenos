@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /maes/{uid} {
+      function dona() { return request.auth != null && request.auth.uid == uid; }
+      allow read, delete: if dona();
+      allow create, update: if dona()
+        && request.resource.data.keys().hasOnly(['ts', 'j'])
+        && request.resource.data.ts is number
+        && request.resource.data.j is string && request.resource.data.j.size() < 900000;
+      match /fotos/{receita} {
+        allow read, delete: if dona();
+        allow create, update: if dona()
+          && request.resource.data.keys().hasOnly(['dados'])
+          && request.resource.data.dados is string && request.resource.data.dados.size() < 900000;
+      }
+    }
+  }
+}

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receita para os pequenos</title>
+<meta name="description" content="Receitas saudáveis para crianças com o que tem em casa, respeitando alergias, idade e gostos."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png"><meta name="theme-color" content="#ffc629">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#2a0d1e);--ink:light-dark(#43102c,#fff1d6);--mut:light-dark(#77505f,#d9b3c0);--sun:light-dark(#ffc629,#5d1a3f);--card:light-dark(#fff,#3b142b);--line:light-dark(#ecd9c0,#653049);--beet:light-dark(#8a1c56,#ffc629);--on:light-dark(#fff,#3a0f27);--ok:light-dark(#2c7a3f,#8fd694);--no:light-dark(#c3271b,#ff9c8a);--soft:light-dark(#fff0c2,#4a1a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:28px}h3{font-size:20px}p{margin:6px 0}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--beet);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.no{color:var(--no)}
+.b{border:0;border-radius:14px;background:var(--beet);color:var(--on);font-weight:800;padding:10px 20px}
+.b2{border:2px solid var(--beet);border-radius:14px;background:none;color:var(--beet);font-weight:800;padding:8px 16px}
+.lk{border:0;background:none;color:var(--beet);font-weight:800;text-decoration:underline;padding:8px 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c{border:2px solid var(--line);background:var(--card);border-radius:22px;padding:7px 14px;font-weight:600}
+.c.on{background:var(--beet);border-color:var(--beet);color:var(--on)}
+.c.y{background:var(--ok);border-color:var(--ok);color:var(--bg)}.c.n{background:var(--no);border-color:var(--no);color:var(--bg);text-decoration:line-through}
+.sec{padding-block:26px;border-top:2px solid var(--line)}.sec:first-child{border:0}
+label{display:block;font-weight:800;margin-top:12px}
+input,textarea,select{width:100%;min-height:48px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-weight:400}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun)}header .w{padding-block:18px 0;display:grid;gap:4px 28px}
+#kids{margin-top:8px}header .c{background:var(--bg)}header .c.on{background:var(--beet)}
+#prato{width:100%;max-width:430px;margin:auto;display:block}
+#prato g{transition:opacity .4s,transform .4s;transform-box:fill-box;transform-origin:center}
+#prato .off{opacity:0;transform:scale(.6)}#prato text{font:800 14px "Nunito Sans",sans-serif;text-anchor:middle}
+@media(min-width:760px){header .w.big{grid-template-columns:1fr 430px;align-items:center}}
+header .w:not(.big){padding-bottom:16px}
+nav{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;max-width:150px;border:0;background:none;font-size:13px;font-weight:800;padding:6px 2px 8px;color:var(--mut)}
+nav svg{display:block;margin:0 auto 1px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav .on{color:var(--beet);box-shadow:inset 0 4px var(--beet)}
+</style>
+<header hidden id="hh"><div class="w big" id="hd"><div><h1>Receita para os pequenos</h1><p id="frase">Diga o que pode, o que tem em casa e do que a criança gosta. A receita sai pronta.</p><div class="row" id="kids"></div></div>
+<svg id="prato" viewBox="0 0 430 300" role="img" aria-label="Prato que se enche com os grupos de alimentos que há em casa">
+<ellipse cx="215" cy="272" rx="190" ry="16" fill="#0002"/><circle cx="190" cy="148" r="136" fill="#fff"/><circle cx="190" cy="148" r="136" fill="none" stroke="#e6cfa8" stroke-width="3"/><circle cx="190" cy="148" r="108" fill="#fff8e8" stroke="#eadcc0" stroke-width="2"/>
+<circle cx="366" cy="222" r="56" fill="#fff"/><circle cx="366" cy="222" r="43" fill="#fff8e8" stroke="#eadcc0" stroke-width="2"/>
+<g id="p-cer"></g><g id="p-fei"></g><g id="p-leg"></g><g id="p-car"></g><g id="p-fru"></g><g id="plab"></g></svg></div></header>
+<main class="w" id="m" hidden></main>
+<nav id="nav" hidden aria-label="Partes do sistema"></nav>
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
+.quiz{background:var(--sun);border-radius:24px;padding:22px 18px;text-align:center;margin-block:14px}
+.quiz h2{font-size:38px;margin:4px 0 14px}.quiz .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:auto}
+.quiz .g button{border:0;border-radius:16px;min-height:60px;font-weight:800;font-size:17px;background:var(--bg);color:var(--ink)}
+.quiz .g .on{background:var(--beet);color:var(--on)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--beet);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;margin-block:16px}
+.r{border:0;text-align:left;padding:0;border-radius:20px;background:var(--card);box-shadow:0 0 0 2px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.r .im{aspect-ratio:4/3;width:100%}.r div{padding:12px 16px 16px}.r h3{margin-bottom:4px}
+.im{object-fit:cover;display:block;background:var(--sun)}
+.det .im{width:100%;aspect-ratio:4/3;border-radius:22px}
+@media(min-width:760px){.det .top{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}}
+.ing{list-style:none;padding:0;margin:8px 0}.ing li{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.ing b{text-align:right}.nv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}.nv button{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 16px;text-align:left}.nv b{display:block;font:800 22px/1.1 "Baloo 2","Nunito Sans",sans-serif}.nv .on{background:var(--beet);border-color:var(--beet);color:var(--on)}
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 28px;margin-top:14px}.d{padding:10px 0;border-bottom:1px solid var(--line)}
+.dr{border:0;background:none;padding:6px 0;display:flex;gap:14px;align-items:center;text-align:left;width:100%}.dr .im{width:104px;aspect-ratio:4/3;border-radius:14px;flex:none}
+ol.p{padding:0;list-style:none;counter-reset:n}ol.p li{counter-increment:n;padding:10px 0 10px 46px;position:relative}
+ol.p li::before{content:counter(n);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--sun);font:800 18px/32px "Baloo 2",sans-serif;text-align:center}
+.note{background:var(--soft);border-radius:16px;padding:14px 16px;margin-block:14px}.note.bad{box-shadow:inset 0 0 0 2px var(--no)}
+.cook{position:fixed;inset:0;z-index:9;background:var(--sun);display:flex;flex-direction:column;padding:20px max(5vw,18px) 26px;overflow:auto}
+.cook p.big{font:700 clamp(25px,6.5vw,42px)/1.25 "Baloo 2",sans-serif;margin:auto 0}
+.cook .t{font:800 56px/1 "Baloo 2",sans-serif}
+#toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;z-index:10;width:max-content;max-width:90vw}
+</style>
+<style>
+#lg{min-height:100vh;background:var(--sun);margin-bottom:-84px;padding:32px 0 60px}#lg .g{display:grid;gap:24px;align-items:center}#lg form{background:var(--bg);border-radius:24px;padding:22px;max-width:460px;width:100%}
+#lg img{width:100%;max-height:300px;object-fit:cover;border-radius:24px}#lg .ck{display:flex;gap:10px;font-weight:400;align-items:flex-start}#lg .ck input{width:24px;min-height:24px;flex:none}
+@media(max-width:759px){#lg img{height:170px}}@media(min-width:760px){#lg .g{grid-template-columns:1fr 460px}#lg img{max-height:420px}}
+#ft2{border-top:2px solid var(--line);padding-block:20px 30px}
+</style>
+<section id="lg"><div class="w g"><div><h1>Receita para os pequenos</h1><p>Receitas saudáveis com o que tem em casa, do jeito que a criança pode e gosta de comer.</p><img src="f/panqueca.jpg" alt="Pilha de panquecas douradas"></div>
+<form id="fm"><h2 id="lt">Entrar</h2><div id="ce"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required></div><div id="cs"><label for="se" id="ls">Senha</label><input id="se" type="password" autocomplete="current-password" minlength="8" required></div>
+<div id="ca" hidden><label class="ck" for="ac"><input id="ac" type="checkbox"><span>Sou responsável pela criança e concordo em guardar nesta conta os dados que eu preencher, inclusive alergias, só para montar as receitas. Posso apagar tudo quando quiser.</span></label></div>
+<p id="le" role="alert" class="no"></p><button class="b" id="lb" style="width:100%">Entrar</button><p class="row" id="lo"><button type="button" class="lk" id="l1">Criar conta</button><button type="button" class="lk" id="l2">Esqueci a senha</button></p></form></div></section>
+<footer id="ft2" class="w" hidden><p id="sy" role="status" class="mut"></p><p class="mut">Conta: <span id="ue"></span></p><p class="row"><button class="b2" id="sair">Sair</button><button class="lk" id="ap">Apagar minha conta e meus dados</button></p></footer>
+<div id="ck"></div><div id="toast" role="status" hidden></div>
+<script>
+window.iniciar=(U,SB)=>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+/* ---------- Alimentos: id, nome, grupo, alérgenos, outros nomes ----------
+   alérgenos: l leite, o ovo, g glúten, a amendoim, n castanhas, p peixe, s gergelim */
+const G={cer:'Arroz, massas e raízes',fei:'Feijões',leg:'Legumes e verduras',car:'Carnes, ovos e peixes',fru:'Frutas',lat:'Leites e queijos',tem:'Temperos e despensa'};
+const F={};
+`arroz|Arroz|cer
+macarrao|Macarrão|cer|g
+batata|Batata|cer
+batatadoce|Batata-doce|cer
+mandioca|Mandioca|cer||aipim,macaxeira
+tapioca|Goma de tapioca|cer||tapioca
+fuba|Fubá|cer||polenta
+flocao|Flocão de milho|cer||flocao,cuscuz
+aveia|Aveia|cer|g
+pao|Pão|cer|g
+trigo|Farinha de trigo|cer|g
+milho|Milho verde|cer||milho
+feijao|Feijão|fei
+lentilha|Lentilha|fei
+grao|Grão-de-bico|fei||homus
+ervilha|Ervilha|fei
+cenoura|Cenoura|leg
+abobora|Abóbora|leg||moranga
+abobrinha|Abobrinha|leg
+chuchu|Chuchu|leg
+beterraba|Beterraba|leg
+brocolis|Brócolis|leg
+couveflor|Couve-flor|leg
+tomate|Tomate|leg
+espinafre|Espinafre|leg
+couve|Couve|leg
+vagem|Vagem|leg
+pepino|Pepino|leg
+ovo|Ovo|car|o
+frango|Frango|car
+carne|Carne moída|car||carne moida,carne bovina
+peixe|Peixe sem espinha|car|p|peixe,tilapia,merluza,pescada,salmao,bacalhau
+sardinha|Sardinha em lata|car|p|sardinha,atum
+porco|Carne de porco|car||porco,lombo,suina
+banana|Banana|fru
+maca|Maçã|fru
+mamao|Mamão|fru
+manga|Manga|fru
+abacate|Abacate|fru
+laranja|Laranja|fru
+morango|Morango|fru
+uva|Uva|fru
+pera|Pera|fru
+melancia|Melancia|fru
+limao|Limão|fru
+leite|Leite|lat|l
+queijo|Queijo|lat|l|queijo,mussarela,mucarela,parmesao,ricota
+iogurte|Iogurte natural|lat|l|iogurte
+manteiga|Manteiga|lat|l
+coco|Leite de coco|lat||leite de coco,coco
+cebola|Cebola|tem
+alho|Alho|tem
+cheiro|Cheiro-verde|tem||cheiro-verde,salsinha,cebolinha,coentro
+azeite|Azeite ou óleo|tem||azeite,oleo
+canela|Canela|tem
+oregano|Orégano|tem
+fermento|Fermento em pó|tem||fermento
+biologico|Fermento biológico seco|tem||fermento biologico
+amendoim|Pasta de amendoim|tem|a|amendoim,pacoca
+castanha|Castanhas e nozes|tem|n|castanha,noz,nozes,amendoa,avela,pistache,macadamia
+gergelim|Gergelim|tem|s|gergelim,tahine,tahini`.split('\n').forEach(l=>{const [id,n,g,a='',k='']=l.split('|');F[id]={id,n,g,a,k:k?k.split(','):[norm(n)]}});
+const ids=Object.keys(F),low=id=>F[id].n==='Azeite ou óleo'?'azeite':F[id].n.toLowerCase();
+const BASICO='arroz macarrao batata aveia fuba feijao cenoura tomate abobrinha ovo frango carne banana maca leite queijo cebola alho cheiro azeite'.split(' ');
+
+const plural=w=>{w=norm(w).trim().replace(/[^a-z0-9 -]/g,'');if(!w)return null;const x=w.split(/\s+/).map(p=>/aos?$/.test(p)?p.replace(/aos?$/,'(ao|aos|oes|aes)'):/oes$/.test(p)?p.replace(/oes$/,'(ao|oes)'):p.replace(/s$/,'')+'(s|es)?').join('\\s+');return new RegExp('\\b'+x+'\\b')};
+const dairy=/\b(leites?|queijos?|queijinhos?|iogurtes?|manteiga|requeijao|natas?|mussarela|mucarela|parmesao|ricota|coalhada|whey|chantilly|cream cheese|catupiry|kefir|caseina|bechamel|molho branco|pao de queijo|soro de leite|doce de leite|achocolatado|chocolate|sorvete)\b/;
+const veg=/\b(leite|creme|bebida|iogurte|queijo|manteiga|pasta) (vegetal|vegano|vegana|(de|da) (coco|aveia|arroz|soja|amendoas?|castanhas?|amendoim|inhame|cacau|gergelim|grao de bico))( vegetal)?\b/g;
+const AL={
+aplv:{n:'Leite de vaca (APLV)',t:'l',f:x=>dairy.test(x.replace(/\bleite materno\b/g,'').replace(veg,''))},
+lactose:{n:'Lactose',t:'l',f:x=>dairy.test(x.replace(/\bleite materno\b/g,'').replace(/\b[a-z]+( [a-z]+)? (sem|zero) lactose\b/g,'').replace(veg,''))},
+ovo:{n:'Ovo',t:'o',f:x=>/\b(ovos?|gemas?|claras?|maionese|omeletes?|merengue)\b/.test(x)},
+gluten:{n:'Trigo e glúten',t:'g',f:x=>/\b(trigo|gluten|glutem|paes|pao|macarrao|massa de|espaguete|talharim|penne|lasanha|nhoque|aveia|cevada|centeio|malte|semolina|farinha de rosca|panko|biscoitos?|bolachas?|torradas?|cuscuz marroquino|couscous|shoyu|farelo|seitan)\b/.test(x.replace(/\b(pao de queijo|lasanha de (abobrinha|berinjela)|sem gluten)\b/g,m=>m==='sem gluten'?m:'').replace(/\b(macarrao|massa|farinha) de (arroz|milho|mandioca|lentilha|grao de bico)\b/g,'').replace(/\b(macarrao|pao|paes|biscoitos?|aveia|farinha|massa|torradas?) sem gluten\b/g,'').replace(/\bsem gluten\b/g,''))},
+soja:{n:'Soja',t:'y',f:x=>/\b(soja|tofu|shoyu|misso|edamame|missô)\b/.test(x)},
+amendoim:{n:'Amendoim',t:'a',f:x=>/\b(amendoim|amendoins|pacoca)\b/.test(x)},
+castanha:{n:'Castanhas e nozes',t:'n',f:x=>/\b(castanhas?|noz|nozes|amendoas?|avelas?|pistaches?|macadamias?|pecan|granola)\b/.test(x.replace(/\bnoz(-| )moscada\b/g,''))},
+peixe:{n:'Peixe',t:'p',f:x=>/\b(peixes?|tilapia|merluza|pescada|salmao|bacalhau|atum|sardinhas?|cacao|badejo|linguado|anchovas?)\b/.test(x)},
+marisco:{n:'Camarão e frutos do mar',t:'c',f:x=>/\b(camaro|camarao|camaroes|lulas?|polvo|mexilhao|mexilhoes|siri|caranguejo|lagosta|marisco|mariscos|frutos do mar)\b/.test(x)},
+gergelim:{n:'Gergelim',t:'s',f:x=>/\b(gergelim|tahine|tahini)\b/.test(x)}};
+
+/* ---------- Receitas prontas (2 porções). Ingrediente: [opções, qtd, medida, opcional] ---------- */
+const R=[
+['panqueca','Panqueca de {0} e aveia',15,'cafe lanche',12,'',[['banana',1,'madura'],['ovo',1,''],['aveia',4,'col. de sopa'],['canela',0,'uma pitada',1],['azeite|manteiga',1,'col. de chá']],['Amasse {0} com um garfo até virar purê.','Misture ovo e aveia<3: com canela>. Deixe descansar 5 minutos para a aveia hidratar.','Unte a frigideira com {4} e ponha colheradas da massa em fogo baixo.','Vire quando aparecerem bolhinhas, cerca de 2 minutos de cada lado.'],'A criança pode amassar a banana e escolher o formato.'],
+['biscoito','Biscoito de {0} e aveia sem açúcar',25,'lanche cafe',12,'forno',[['banana',2,'bem maduras'],['aveia',1,'xícara'],['maca|pera',.5,'ralada',1],['canela',0,'uma pitada',1]],['Preaqueça o forno a 180 °C.','Amasse {0} e misture com aveia até dar para modelar.<2: Junte {2}.><3: Perfume com canela.>','Faça bolinhas, achate com o garfo e ponha em assadeira forrada.','Asse por 15 minutos, até dourar embaixo. Sirva macio.'],'Achatar os biscoitos com o garfo é a parte da criança.'],
+['muffin','Bolinho de {0} no forno',35,'lanche cafe',12,'forno',[['banana|maca',2,'amassadas ou raladas'],['ovo',2,''],['aveia|trigo|fuba',1,'xícara'],['azeite|manteiga',3,'col. de sopa'],['fermento',1,'col. de chá'],['canela',0,'a gosto',1]],['Preaqueça o forno a 180 °C e unte forminhas.','Misture {0}, ovos e {3} até ficar liso.','Junte {2}<5: e canela>. Por último, junte fermento. Mexa pouco.','Encha as forminhas até a metade e asse por 20 minutos. Espete um palito: deve sair limpo.'],'Congela bem por até 30 dias. Ótimo para a lancheira.'],
+['mingau','Mingau de aveia com {2}',10,'cafe',12,'',[['aveia',4,'col. de sopa'],['leite|coco',1,'xícara'],['banana|morango|manga|maca|pera|mamao',.5,'xícara, picada'],['canela',0,'uma pitada',1]],['Leve aveia e {1} ao fogo baixo, mexendo sempre.','Cozinhe por 5 minutos, até engrossar.','Desligue, junte metade da fruta e mexa bem para adoçar só com a fruta.','Cubra com o restante, em pedacinhos adequados à idade, e espere amornar.'],'Deixe a criança fazer uma carinha com a fruta.'],
+['mexido','Ovo mexido com {1} e {2}',12,'cafe jantar',9,'',[['ovo',3,''],['tomate',1,'sem semente, picado'],['abobrinha|espinafre|couve|cenoura',.5,'xícara, bem picada'],['cebola',.25,'picada',1],['azeite',1,'col. de sopa']],['Aqueça azeite na frigideira.<3: Refogue cebola até murchar.>','Junte {1} e {2}. Cozinhe por 5 minutos, até amaciar.','Ponha os ovos batidos e mexa em fogo baixo.','Cozinhe até os ovos ficarem firmes, sem parte líquida.'],'Ovo sempre bem cozido para crianças.'],
+['crepioca','Crepioca recheada com {2}',10,'cafe lanche jantar',12,'',[['ovo',1,''],['tapioca',2,'col. de sopa'],['queijo|frango|tomate|espinafre',3,'col. de sopa'],['cenoura',1,'col. de sopa, ralada fina',1],['oregano',0,'uma pitada',1]],['Bata ovo e tapioca até sumirem os grumos.<3: Junte cenoura.>','Despeje na frigideira antiaderente em fogo baixo e tampe por 3 minutos.','Vire, ponha {2} já pronto para comer em uma metade e dobre.','Aqueça por mais 2 minutos e corte em tirinhas.'],'Cortada em tiras, vira comida de pegar com a mão.'],
+['omelete','Torta de {1} de frigideira',35,'almoco jantar',12,'',[['ovo',4,''],['batata|batatadoce|mandioca',2,'médias, cozidas em rodelas'],['cebola',.5,'fatiada fina',1],['espinafre|brocolis|abobrinha|cenoura',.5,'xícara, cozida e picada'],['azeite',2,'col. de sopa']],['Aqueça azeite em fogo baixo.<2: Refogue cebola até ficar doce e macia.>','Junte {1} e {3} e misture com os ovos batidos.','Cozinhe tampado em fogo baixo por 10 minutos.','Vire com a ajuda de um prato e cozinhe mais 5 minutos, até ficar firme no meio.'],'Também vai bem fria, na lancheira com gelo reutilizável.'],
+['arroz','Arroz colorido com {1}',25,'almoco jantar',12,'',[['arroz',1.5,'xícara, cozido'],['frango|ovo|carne|porco|ervilha',.75,'xícara, cozido e picado'],['cenoura',1,'pequena, em cubinhos'],['ervilha|vagem|brocolis|milho|abobrinha',.5,'xícara, cozida'],['alho',1,'dente'],['azeite',1,'col. de sopa'],['cheiro',0,'a gosto',1]],['Doure alho em azeite.','Junte cenoura e um pouco de água. Cozinhe tampado até ficar bem macia.','Acrescente {3} e {1} e aqueça por 3 minutos.','Junte o arroz e solte com um garfo.<6: Finalize com cheiro-verde.>'],'Peça para a criança achar todas as cores do prato.'],
+['macarrao','Macarrão com {1} e molho de tomate',30,'almoco jantar',12,'',[['macarrao',150,'g'],['carne|frango|lentilha',150,'g'],['tomate',3,'maduros'],['cenoura|abobora|beterraba',.5,'xícara, ralada fina'],['cebola',.5,'picada'],['alho',1,'dente'],['azeite',1,'col. de sopa']],['Refogue cebola e alho em azeite. Junte {1}<lentilha: já cozida> e cozinhe bem, soltando tudo.','Junte tomates picados e {3}. Cozinhe tampado por 15 minutos, até virar molho.','Cozinhe o macarrão em outra panela, até ficar macio.','Misture tudo e sirva morno.'],'Conte à criança que há um legume no molho: descobrir ajuda mais do que esconder.'],
+['brocolis','Macarrão gratinado com {1}',35,'almoco jantar',12,'forno',[['macarrao',150,'g'],['brocolis|couveflor|espinafre',1.5,'xícara'],['leite',.75,'xícara'],['queijo',.5,'xícara, ralado'],['trigo|aveia',1,'col. de sopa'],['manteiga|azeite',1,'col. de sopa']],['Cozinhe o macarrão. Nos 4 minutos finais, junte {1} à mesma água.','Em outra panela, misture {5} e {4} por 1 minuto. Junte o leite aos poucos, mexendo até engrossar.','Escorra, misture tudo em um refratário e cubra com queijo.','Asse a 200 °C por 15 minutos, até dourar.'],'Conte que são arvorezinhas cobertas de neve.'],
+['escondidinho','Escondidinho de {0} com {1}',45,'almoco jantar',12,'forno',[['batatadoce|mandioca|batata|abobora',500,'g'],['carne|frango|lentilha',200,'g'],['tomate',2,'picados'],['cebola',.5,'picada'],['alho',1,'dente'],['azeite',2,'col. de sopa'],['queijo',2,'col. de sopa, ralado',1]],['Cozinhe {0} em pedaços até desmanchar. Amasse com 1 colher de azeite.','Refogue cebola e alho no restante do azeite. Junte {1}<lentilha: já cozida> e tomates e cozinhe por 15 minutos.','Faça camadas em um refratário: purê, recheio e purê.','<6:Cubra com queijo. >Asse a 200 °C por 15 minutos.'],'Monte um potinho individual para a criança cavar o tesouro.'],
+['pure','Purê cremoso de {0} com {1}',30,'almoco jantar',6,'',[['batata|abobora|batatadoce|mandioca|couveflor',400,'g'],['feijao|lentilha',.75,'xícara, bem cozido'],['azeite',1,'col. de sopa'],['alho',1,'dente'],['cheiro',0,'a gosto',1]],['Cozinhe {0} em pedaços por 15 a 20 minutos, até ficar bem macio.','Amasse com metade do azeite e um pouco da água do cozimento.','Doure alho no restante do azeite, junte {1} e aqueça até o caldo engrossar.','Sirva lado a lado. Para bebês, amasse tudo com o garfo, sem liquidificar.'],'Sirva separado: muitas crianças preferem ver cada alimento.'],
+['almondega','Almôndega macia de {0}',35,'almoco jantar',12,'',[['carne|frango',250,'g, moído'],['aveia|fuba|arroz',3,'col. de sopa'],['abobrinha|cenoura|beterraba',.5,'xícara, ralada e espremida'],['tomate',3,'maduros, picados'],['cebola',.5,'ralada'],['alho',1,'dente'],['azeite',1,'col. de sopa']],['Misture {0}, {1}<arroz: já cozido>, {2} e metade da cebola. Modele bolinhas.','Refogue o restante da cebola e o alho em azeite. Junte tomates e cozinhe por 10 minutos.','Ponha as almôndegas no molho, tampe e cozinhe por 15 minutos em fogo baixo.','Abra uma: não pode haver parte rosada. Corte em pedaços antes de servir.'],'Modelar bolinha é divertido. Lave bem as mãos depois de tocar na carne crua.'],
+['frango','Franguinho dourado com {1}',25,'almoco jantar',12,'',[['frango',300,'g de peito, em tiras'],['limao|laranja',.5,'espremido'],['alho',1,'dente'],['oregano',1,'pitada',1],['azeite',1,'col. de sopa'],['batata|cenoura|abobora|batatadoce',2,'xícaras, em cubos cozidos']],['Tempere o frango com {1}<3:, orégano> e alho. Espere 10 minutos.','Doure em azeite por 5 minutos de cada lado.','Ponha 3 colheres de água, tampe por 3 minutos e confira se está todo branco por dentro.','Desfie ou corte miúdo e sirva com {5}.'],'As tiras ainda cruas podem ser congeladas já temperadas.'],
+['grao','{0} cremoso com {1}',30,'almoco jantar',9,'',[['grao|lentilha|feijao',1.5,'xícara, bem cozido'],['abobora|cenoura|batatadoce',1.5,'xícara, em cubos'],['coco',.5,'xícara'],['tomate',1,'picado'],['cebola',.5,'picada'],['azeite',1,'col. de sopa'],['arroz',1,'xícara, cozido']],['Refogue cebola em azeite. Junte tomate e {1}.','Cubra com água e cozinhe tampado por 15 minutos, até amaciar.','Junte {0} e leite de coco. Cozinhe mais 5 minutos e amasse uma parte para engrossar.','Sirva com arroz.'],'Para menores de 4 anos, amasse os grãos com o garfo.'],
+['sopa','Sopa de {0} com {1}',35,'jantar',9,'',[['feijao|lentilha|grao',1.5,'xícara, cozido'],['couve|espinafre',1,'xícara, fatiada bem fina'],['batata|mandioca|chuchu',1,'xícara, em cubos'],['cenoura',1,'em cubinhos'],['cebola',.5,'picada'],['alho',1,'dente'],['azeite',1,'col. de sopa']],['Refogue cebola e alho em azeite. Junte {2} e cenoura.','Cubra com água e cozinhe por 15 minutos.','Junte {0} com o caldo e {1}. Cozinhe mais 10 minutos.','Amasse parte da sopa para engrossar e sirva morna.'],'Congele em potes pequenos para os dias corridos.'],
+['creme','Creme de {0} com {1}',30,'jantar',9,'liq',[['abobora|batata|couveflor|chuchu|mandioca',400,'g'],['frango|lentilha|carne',.75,'xícara, cozido e desfiado'],['cebola',.5,'picada'],['alho',1,'dente'],['azeite',1,'col. de sopa'],['cheiro',0,'a gosto',1]],['Refogue cebola e alho em azeite. Junte {0} em cubos e cubra com água.','Cozinhe por 20 minutos, até desmanchar.','Espere a fervura baixar e bata com a tampa do liquidificador entreaberta.','Volte à panela, junte {1} e aqueça por 3 minutos.'],'Para bebês, amasse com o garfo em vez de bater.'],
+['palitos','Palitos macios de {0}',35,'lanche jantar',9,'forno',[['batatadoce|abobora|batata|cenoura',2,'médias'],['azeite',1,'col. de sopa'],['oregano',1,'pitada',1]],['Preaqueça o forno a 200 °C.','Corte {0} em palitos grossos, do tamanho de um dedo de adulto.','Misture com azeite<2: e orégano> e espalhe sem amontoar.','Asse por 25 minutos, virando na metade. Devem amassar fácil entre os dedos.'],'Na airfryer: 180 °C por 15 minutos.'],
+['homus','Homus com palitos de {4}',15,'lanche',12,'liq',[['grao',1.5,'xícara, bem cozido'],['limao',.5,'espremido'],['azeite',2,'col. de sopa'],['alho',.5,'dente'],['cenoura|abobrinha|vagem|pepino',1,'xícara, em palitos'],['gergelim',1,'col. de chá',1]],['Cozinhe {4} no vapor até amaciar.','Bata os demais ingredientes com 4 colheres de água, até ficar cremoso.','Sirva com os palitos para mergulhar.'],'Dura 3 dias na geladeira.'],
+['abacate','Creme verde de abacate',10,'lanche',9,'',[['abacate',1,'maduro'],['tomate',.5,'sem semente, picadinho'],['limao',.5,'espremido'],['cheiro',0,'a gosto',1],['pao|tapioca|batatadoce|cenoura',0,'para acompanhar']],['Amasse o abacate com o garfo.','Misture limão e tomate.<3: Junte cheiro-verde.>','Sirva na hora com {4} já preparado e macio.'],'Faça só o que for comer na hora: o abacate escurece.'],
+['vitamina','Vitamina de {0} e banana',5,'cafe lanche',12,'liq',[['morango|uva|mamao|manga|abacate',1,'xícara'],['banana',1,'congelada em rodelas'],['iogurte|leite|coco',1,'xícara'],['aveia',1,'col. de sopa',1]],['Lave e pique {0}, tirando sementes e caroços.','Bata tudo por 1 minuto, até ficar cremoso.','Sirva na hora, sem açúcar.'],'Não substitui a refeição: ofereça como lanche.'],
+['raspadinha','Raspadinha de {0}',10,'lanche',12,'',[['manga|laranja|melancia|morango|uva',2,'xícaras, sem semente'],['limao',.5,'espremido',1]],['Amasse ou bata {0}<1: com limão> até virar suco grosso.','Congele em um pote raso por cerca de 3 horas.','A cada hora, raspe com um garfo para formar gelinho fino.','Espere 5 minutos fora do congelador antes de servir.'],'Conte também com 3 horas de congelador.'],
+['arrozdoce','Arroz-doce de {2} sem açúcar',25,'lanche cafe',12,'',[['arroz',1,'xícara, cozido sem sal'],['leite|coco',1.25,'xícara'],['banana|manga|maca',1,'bem madura, amassada ou ralada'],['canela',0,'uma pitada',1]],['Leve arroz e {1} ao fogo baixo.','Cozinhe por 12 minutos, mexendo, até ficar cremoso.','Junte {2} e cozinhe mais 3 minutos.','<3:Polvilhe canela. >Sirva morno ou frio.'],'Aproveita o arroz que sobrou do almoço.'],
+['pizza','Pizza de frigideira com {2}',20,'jantar lanche',12,'',[['pao|tapioca',2,'fatias ou discos'],['tomate',1,'amassado'],['abobrinha|espinafre|brocolis|milho|frango',.5,'xícara, cozida e picada'],['queijo',.5,'xícara, ralado'],['oregano',1,'pitada',1]],['Aqueça a frigideira em fogo baixo.','Espalhe tomate sobre {0}. Cubra com {2} e queijo.<4: Polvilhe orégano.>','Tampe por 5 minutos, até o queijo derreter.','Espere amornar e corte em pedaços pequenos.'],'Deixe os recheios em potinhos para cada um montar a sua.'],
+['pate','Patê rosado de {0}',10,'lanche',12,'',[['sardinha|frango|feijao',.75,'xícara'],['iogurte|abacate',3,'col. de sopa'],['cenoura|beterraba',2,'col. de sopa, ralada fina'],['limao',1,'col. de chá'],['pao|batatadoce|tapioca',2,'porções']],['<sardinha:Escorra e tire as espinhas. >Amasse {0} muito bem.','Misture {1}, {2} e limão até formar uma pasta.','Passe em camada fina sobre {4} já pronto e sirva.'],'Ofereça em camada fina, sem colheradas grandes.'],
+['abobrinha','Barquinha de abobrinha com {1}',40,'almoco jantar',12,'forno',[['abobrinha',2,'médias'],['carne|frango|lentilha|ovo',.75,'xícara, cozido e picado'],['arroz|milho',.5,'xícara, cozido'],['tomate',1,'picado'],['queijo',2,'col. de sopa, ralado',1],['azeite',1,'col. de sopa']],['Corte as abobrinhas ao meio e retire o miolo com uma colher. Pique o miolo.','Refogue miolo e tomate em azeite. Misture {1} e {2}.','Recheie as abobrinhas.<4: Cubra com queijo.>','Asse a 200 °C por 25 minutos, até ficarem bem macias.'],'Um palito e uma folha viram a vela do barco. Tire o palito antes de comer.'],
+['pao','Pão caseiro de {0}',130,'cafe lanche',12,'forno',[['batata|mandioca|batatadoce',1,'xícara, cozida e amassada'],['trigo',3,'xícaras'],['biologico',2,'col. de chá'],['azeite',3,'col. de sopa']],['Dissolva o fermento em ½ xícara de água morna e espere espumar por 10 minutos.','Misture {0}, azeite e farinha. Sove por 10 minutos, até a massa ficar lisa. Se estiver seca, ponha água às colheradas.','Cubra e deixe crescer por 60 minutos, até dobrar de tamanho.','Modele um pão, ponha em assadeira untada e deixe crescer por mais 20 minutos.','Asse a 190 °C por 30 minutos, até dourar. Espere esfriar antes de fatiar.'],'Dê um pedacinho de massa para a criança modelar o próprio pão.',8],
+['rolinho','Rolinho de banana<5: e canela>',110,'cafe lanche',12,'forno',[['trigo',2,'xícaras'],['biologico',1.5,'col. de chá'],['leite|coco',.75,'xícara, morno'],['azeite|manteiga',2,'col. de sopa'],['banana',3,'bem maduras'],['canela',1,'col. de chá',1]],['Misture {2} morno e fermento e espere 10 minutos.','Junte farinha e {3}. Sove por 8 minutos, até a massa ficar macia. Cubra e deixe crescer por 45 minutos.','Amasse as bananas<5: com canela>. Abra a massa em um retângulo e espalhe a fruta.','Enrole, corte em 8 fatias e ponha em forma untada. Espere 15 minutos.','Asse a 180 °C por 25 minutos, até dourar.'],'A criança pode espalhar o recheio e ajudar a enrolar.',8],
+['bolo','Bolo de fubá com laranja e banana',55,'cafe lanche',12,'forno',[['fuba',1.5,'xícara'],['ovo',3,''],['banana',3,'bem maduras'],['laranja',.5,'xícara de suco'],['azeite',.25,'xícara'],['fermento',1,'col. de sopa']],['Preaqueça o forno a 180 °C. Unte uma forma de bolo inglês.','Amasse bem as bananas e misture com os ovos, o suco de laranja e o azeite.','Junte o fubá aos poucos e deixe descansar por 10 minutos para hidratar.','Misture o fermento sem bater e ponha na forma.','Asse por 35 minutos. Espete um palito: deve sair limpo. Desenforme morno.'],'Quanto mais madura a banana, mais doce fica o bolo.',8],
+['tortafruta','Torta de {3} com massa de aveia',60,'cafe lanche',12,'forno',[['aveia',2,'xícaras, em flocos finos'],['banana',1,'amassada'],['azeite|manteiga',4,'col. de sopa'],['maca|pera|manga',3,'em cubinhos'],['canela',.5,'col. de chá',1]],['Cozinhe {3} com 3 colheres de água por 10 minutos, até virar um recheio macio.<4: Junte canela.>','Misture aveia, banana e {2} até formar uma massa. Separe um terço.','Forre uma forma com a parte maior, apertando com os dedos. Asse a 180 °C por 10 minutos.','Ponha o recheio e cubra com tirinhas ou farelos do restante da massa.','Asse por mais 25 minutos, até dourar. Corte quando estiver morna.'],'Montar o trançado de cima é um ótimo trabalho a quatro mãos.',8],
+['quiche','Torta de {2} com {3}, sem massa',50,'cafe lanche jantar',12,'forno',[['ovo',4,''],['leite|coco',.5,'xícara'],['frango|queijo|ervilha|carne',.75,'xícara, pronto e picado'],['espinafre|brocolis|abobrinha|cenoura',1,'xícara, cozida e bem escorrida'],['fuba|aveia|trigo',3,'col. de sopa'],['cebola',.5,'picada'],['azeite',1,'col. de sopa'],['fermento',1,'col. de chá']],['Preaqueça o forno a 180 °C. Refogue cebola em azeite por 5 minutos.','Bata ovos e {1}. Junte {4} e fermento e misture até sumirem os grumos.','Espalhe {2}, {3} e cebola em uma forma untada. Cubra com a mistura.','Asse por 30 minutos, até ficar firme no centro e dourada.','Espere 10 minutos antes de cortar em quadradinhos.'],'Pode ser feita à noite e aquecida no café da manhã.',4],
+['tortasal','Torta caseira recheada com {2}',70,'lanche almoco jantar',12,'forno',[['trigo',2,'xícaras'],['azeite',5,'col. de sopa'],['espinafre|couve|brocolis',3,'xícaras, bem picado'],['queijo|grao|frango|lentilha',1,'xícara, pronto e amassado ou desfiado'],['cebola',1,'picada'],['alho',1,'dente']],['Misture farinha, 4 colheres de azeite e cerca de ½ xícara de água até formar uma massa macia. Descanse por 15 minutos.','Refogue cebola e alho no restante do azeite. Junte {2} e cozinhe por 8 minutos, até secar.','Misture {3} ao refogado e deixe amornar.','Abra a massa em dois discos. Forre a forma com um, ponha o recheio e cubra com o outro. Feche as bordas e faça furinhos.','Asse a 200 °C por 30 minutos, até dourar.'],'Deixe a criança fechar as bordas com um garfo.',6],
+['lasanha','Lasanha de abobrinha com {1}',70,'almoco jantar',12,'forno',[['abobrinha',3,'médias, em fatias finas no comprimento'],['carne|frango|lentilha',250,'g'],['tomate',4,'maduros, picados'],['cebola',.5,'picada'],['alho',1,'dente'],['azeite',2,'col. de sopa'],['queijo',1,'xícara, ralado',1]],['Doure as fatias de abobrinha em frigideira quente por 2 minutos de cada lado, para perderem água.','Refogue cebola e alho em azeite. Junte {1}<lentilha: já cozida> e cozinhe bem.','Junte tomates e cozinhe por 20 minutos, até o molho engrossar.','Monte camadas de abobrinha e molho<6:, com queijo entre elas e por cima>.','Asse a 200 °C por 25 minutos. Espere 10 minutos antes de cortar.'],'Montar as camadas é como um jogo: molho, abobrinha, molho, abobrinha.',4],
+['bolocarne','Bolo de {0} com molho de tomate',75,'almoco jantar',12,'forno',[['carne|frango',400,'g, moído'],['aveia|fuba',.5,'xícara'],['cenoura|abobrinha|beterraba',1,'pequena, ralada'],['ovo',1,''],['tomate',3,'maduros, picados'],['cebola',1,'ralada'],['alho',2,'dentes'],['azeite',1,'col. de sopa']],['Refogue metade da cebola e do alho em azeite. Junte tomates e cozinhe por 15 minutos, até virar molho.','Misture {0}, {1}, {2}, ovo e o restante da cebola e do alho.','Modele em uma forma de bolo inglês untada e cubra com metade do molho.','Asse a 180 °C por 45 minutos. Corte ao meio: não pode haver parte rosada.','Espere 10 minutos, fatie e sirva com o restante do molho.'],'As fatias congelam bem e salvam outro almoço.',4],
+['ensopado','Ensopado de {0} com {1}',80,'almoco jantar',12,'',[['porco|frango',400,'g, em cubos pequenos'],['abobora|batata|mandioca|batatadoce',2,'xícaras, em cubos'],['cenoura',1,'em cubinhos'],['tomate',2,'picados'],['cebola',1,'picada'],['alho',2,'dentes'],['azeite',2,'col. de sopa'],['cheiro',0,'a gosto',1]],['Doure {0} em azeite, em duas levas, por 10 minutos. Reserve.','Na mesma panela, refogue cebola e alho. Junte tomates e raspe o fundo.','Volte a carne, cubra com água e cozinhe tampado em fogo baixo por 35 minutos.','Junte {1} e cenoura. Cozinhe mais 20 minutos, até tudo desmanchar com o garfo.','Desfie ou corte miúdo a carne antes de servir.<7: Finalize com cheiro-verde.>'],'No dia seguinte fica ainda mais saboroso.',4],
+['tomates','Tomate recheado com {2} e arroz',55,'almoco jantar',12,'forno',[['tomate',4,'grandes e firmes'],['arroz',1,'xícara, cozido'],['carne|frango|lentilha',150,'g'],['cebola',.5,'picada'],['alho',1,'dente'],['azeite',1,'col. de sopa'],['cheiro',0,'a gosto',1]],['Corte a tampa dos tomates e retire o miolo com uma colher. Guarde a polpa.','Refogue cebola e alho em azeite. Junte {2}<lentilha: já cozida> e cozinhe por 8 minutos.','Junte a polpa picada e cozinhe por 10 minutos, até secar. Misture o arroz.<6: Junte cheiro-verde.>','Recheie os tomates e ponha as tampas.','Asse a 190 °C por 25 minutos. Retire a pele e corte antes de servir.'],'A criança põe o chapéu em cada tomate.',2],
+['pizzacaseira','Pizza de massa caseira com {5}',90,'lanche almoco jantar',12,'forno',[['trigo',2,'xícaras'],['biologico',1,'col. de chá'],['azeite',2,'col. de sopa'],['tomate',3,'maduros, picados'],['queijo',1,'xícara, ralado'],['brocolis|espinafre|abobrinha|milho|frango',1,'xícara, cozido e picado'],['oregano',1,'pitada',1]],['Misture farinha, fermento, azeite e ¾ de xícara de água morna. Sove por 8 minutos, até ficar lisa.','Cubra e deixe crescer por 45 minutos.','Cozinhe os tomates por 15 minutos, amassando, até virar molho.','Abra a massa fina em assadeira untada. Cubra com molho, queijo e {5}.<6: Polvilhe orégano.>','Asse a 220 °C por 15 minutos, até dourar. Espere amornar e corte em tirinhas.'],'Cada um monta um pedaço da pizza do seu jeito.',4],
+['forno','Macarrão de forno com {1} e {5}',60,'almoco jantar',12,'forno',[['macarrao',250,'g'],['frango|carne|lentilha|sardinha',1.5,'xícara, pronto e desfiado'],['leite|coco',1.5,'xícara'],['trigo|aveia',2,'col. de sopa'],['azeite|manteiga',2,'col. de sopa'],['cenoura|ervilha|brocolis|abobora',1,'xícara, cozida e picada'],['queijo',.5,'xícara, ralado',1]],['Cozinhe o macarrão, escorra e reserve.','Aqueça {4}, junte {3} e mexa por 1 minuto. Ponha {2} aos poucos, mexendo por 8 minutos, até virar creme.','Misture o creme com o macarrão, {1} e {5}.','Ponha em um refratário untado.<6: Cubra com queijo.>','Asse a 200 °C por 25 minutos, até dourar.'],'Rende para o almoço de amanhã.',4]
+].map(([id,n,t,m,age,eq,i,s,tip,por=2])=>({por,id,n,t,m:m.split(' '),age,eq,i:i.map(([o,q,u,x])=>({o:o.split('|'),q,u,x})),s,tip,p:id}));
+
+/* ---------- Estado ---------- */
+const novo=()=>({v:1,ts:0,mae:{n:'',l:{},j:{}},kids:[],sel:0,pan:{},ext:[],shop:[],saved:[],hist:[],f:{m:'',t:0,so:false}});
+const ls={g(k){try{return JSON.parse(localStorage.getItem(U.id+':'+k))}catch{return null}},s(k,v){try{localStorage.setItem(U.id+':'+k,JSON.stringify(v));return true}catch{return false}}};
+let S=Object.assign(novo(),ls.g('cozinha')||{}),ref=null,base=ls.g('cozinha-base')||0,timer=0;
+const ui={tab:'crianca',brush:-1,who:'k',qi:0,open:null,por:0,ai:[],aiMsg:'',busy:false,wish:'',back:0};
+const kidsOn=()=>S.sel==='all'?S.kids:[S.kids[S.sel]||S.kids[0]].filter(Boolean);
+const K=()=>S.kids[S.sel==='all'?0:S.sel]||S.kids[0];
+const meses=k=>{if(!/^\d{4}-\d\d-\d\d$/.test(k?.d||''))return null;const [y,m,d]=k.d.split('-').map(Number),h=new Date();return Math.max(0,(h.getFullYear()-y)*12+h.getMonth()+1-m-(h.getDate()<d?1:0))};
+const idade=m=>m===null?'':m<24?m+(m===1?' mês':' meses'):Math.floor(m/12)+' anos';
+const nome=k=>k.n||'Criança',mae=()=>S.mae.n||'Mãe';
+const save=()=>{S.ts=Date.now();ls.s('cozinha',S);clearTimeout(timer);timer=setTimeout(push,900)};
+async function push(){if(!ref)return;const ts=S.ts;try{await ref.set({ts,j:JSON.stringify(S)});base=ts;ls.s('cozinha-base',base)}catch{}}
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,2600)};
+
+/* ---------- Segurança: a mesma checagem vale para receitas prontas e inventadas ---------- */
+const bans=k=>(k.ban||'').split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
+function barrado(id,ks){const f=F[id];for(const k of ks){for(const a in k.al||{})if(f.a.includes(AL[a].t))return AL[a].n;if(k.can?.[id]===-1)return 'não pode';for(const b of bans(k)){const r=plural(b);if(r&&(r.test(norm(f.n))||f.k.some(x=>r.test(x))))return b}const m=meses(k);if(m!==null&&m<48&&id==='castanha')return 'risco de engasgo'}return ''}
+function problemas(txts,ks){const t0=norm(txts.join(' . ')),out=new Set;
+ for(const k of ks){const m=meses(k);
+  for(const a in k.al||{}){const t=a==='lactose'||a==='gluten'?t0:t0.replace(/\b(sem|zero) (lactose|gluten)\b/g,'');const w=t.replace(/\bsem (leite|ovos?|gluten|trigo|amendoim|soja|gergelim|peixe|castanhas?|queijo|manteiga)\b/g,(x,y)=>y==='gluten'?x:'');if(AL[a].f(w))out.add(AL[a].n)}
+  const w=t0.replace(/\bsem [a-z]+\b/g,'');
+  for(const id in k.can||{})if(k.can[id]===-1&&F[id]){let z=w.replace(/\bporcoes\b/g,'');if(id==='leite')z=z.replace(veg,'');if(id==='batata')z=z.replace(/\bbatatas?[- ]doces?\b/g,'');if(F[id].k.some(x=>plural(x)?.test(z)))out.add(F[id].n)}
+  for(const b of bans(k)){const r=plural(b);if(r?.test(w))out.add(b)}
+  if(m!==null&&m<24&&/\b(mel|acucar|acucarado|melado|rapadura|achocolatado|chocolate|leite condensado|refrigerante|salsicha|nuggets industrializado|adocante|gelatina em po|presunto)\b/.test(w))out.add('açúcar, mel ou ultraprocessado antes dos 2 anos');
+  if(m!==null&&m<48&&/\b(pipocas?|castanhas?|nozes|amendoas?|amendoins|balas?|chicletes?|marshmallows?)\b/.test(w.replace(veg,'').replace(/castanhas? de caju moidas?/g,'')))out.add('risco de engasgo antes dos 4 anos')}
+ return [...out]}
+const corte=m=>m<9?'Amasse com o garfo, sem liquidificar nem peneirar. Carne bem cozida e desfiada miudinha.':m<12?'Pique miúdo, com a comida bem macia. Desfie a carne.':m<48?'Corte em pedaços de até 1 cm. Uva e tomatinho sempre em quatro, no comprimento. Cenoura e maçã cozidas ou raladas.':'Corte em pedaços fáceis de mastigar. Uva e tomatinho cortados no comprimento.';
+
+/* ---------- Escolha e nota das receitas ---------- */
+const PT={3:5,2:1,1:-6,0:0};
+const gosto=(id,ks)=>{let s=0;for(const k of ks)s+=PT[k.l?.[id]]??0;return s/Math.max(1,ks.length)+(PT[S.mae.l[id]]??0)*.35};
+function montar(r,ks){const u=[];const i=[];
+ for(const g of r.i){const op=g.o.filter(o=>!barrado(o,ks)&&!u.includes(o));
+  if(!op.length){if(g.x)continue;return null}
+  op.sort((a,b)=>(S.pan[b]?10:0)+gosto(b,ks)-(S.pan[a]?10:0)-gosto(a,ks));
+  if(g.x&&!S.pan[op[0]])continue;
+  u.push(op[0]);i.push({id:op[0],n:F[op[0]].n,q:g.q,u:g.u,tem:!!S.pan[op[0]],alt:op.slice(1,4),k:r.i.indexOf(g)})}
+ const by=Object.fromEntries(i.map(x=>[x.k,x.id]));
+ /* {1} = nome do ingrediente escolhido; <3:texto> só aparece se o ingrediente 3 (ou o id) entrou na receita */
+ const limpa=t=>t.replace(/<(\w+):([^>]*)>/g,(_,c,x)=>(/\d/.test(c)?by[c]:u.includes(c))?x:'').replace(/\{(\d)\}/g,(_,n)=>by[n]?low(by[n]):'').replace(/\s+/g,' ').trim();
+ const n=limpa(r.n),o={id:r.id,p:r.p,n:n[0].toUpperCase()+n.slice(1),t:r.t,m:r.m,eq:r.eq,por:r.por,ing:i,s:r.s.map(limpa).filter(x=>x.length>3).map(x=>x[0].toUpperCase()+x.slice(1)),tip:r.tip};
+ const falta=i.filter(x=>!x.tem);o.falta=falta.length;
+ const h=S.hist.filter(x=>x.id===r.id).slice(-1)[0];
+ o.nota=60*(i.length-falta.length)/i.length+i.reduce((s,x)=>s+gosto(x.id,ks),0)+(h?{3:8,2:2,1:-15}[h.v]:0);
+ o.ama=i.filter(x=>ks.some(k=>k.l?.[x.id]===3)).map(x=>low(x.id));
+ o.nov=i.filter(x=>ks.some(k=>k.l?.[x.id]===0)).map(x=>low(x.id));
+ return o}
+const minM=ks=>Math.min(...ks.map(k=>meses(k)??0));
+function lista(tudo){const ks=kidsOn(),m=minM(ks);return R.filter(r=>r.age<=m&&!(r.eq&&S.mae.j['no'+r.eq])).map(r=>montar(r,ks)).filter(r=>r&&!problemas(textos(r),ks).length).filter(r=>tudo||(!S.f.m||r.m.includes(S.f.m))&&(!S.f.d||dif(r)===+S.f.d)&&(!S.f.so||!r.falta)).sort((a,b)=>b.nota-a.nota)}
+const fr=q=>{if(!q)return '';if(q>=20)return String(Math.round(q/10)*10);const i=Math.floor(q+.06),d=q-i,f=d<.13?'':d<.3?'¼':d<.42?'⅓':d<.6?'½':d<.85?'¾':'';const n=d>=.85?i+1:i;return (n?n:'')+(n&&f?' ':'')+f||'¼'};
+
+/* ---------- Dificuldade ---------- */
+const NV={1:['Fácil','Rápida, até 25 minutos'],2:['Médio','Tempo normal, 25 a 35 minutos'],3:['Difícil','Demora um pouco, 35 minutos ou mais']};
+const DF={biscoito:2,arrozdoce:2,omelete:2,macarrao:2,pure:2,grao:2,sopa:2,creme:2,palitos:2,muffin:3,brocolis:3,escondidinho:3,almondega:3,abobrinha:3,pao:3,rolinho:3,bolo:3,tortafruta:3,quiche:3,tortasal:3,lasanha:3,bolocarne:3,ensopado:3,tomates:3,pizzacaseira:3,forno:3};
+const dif=r=>r.d||(R.some(x=>x.id===r.id)?DF[r.id]||1:r.t<=25?1:r.t<=35?2:3);
+const noNivel=(L,x)=>{const c=L.filter(r=>r.m.includes(SL[x][1])),n=+S.f.d;return n?c.sort((a,b)=>Math.abs(dif(a)-n)-Math.abs(dif(b)-n)):c};
+const telaNivel=()=>`<section class="sec"><h2>Como quer cozinhar hoje?</h2><div class="nv" role="group" aria-label="Dificuldade">${Object.keys(NV).map(v=>`<button data-a="fd" data-v="${v}" aria-pressed="${+S.f.d===+v}" class="${+S.f.d===+v?'on':''}"><b>${NV[v][0]}</b><span>${NV[v][1]}</span></button>`).join('')}</div>${S.f.d?'<button class="lk" data-a="fd" data-v="">Tanto faz, mostrar todas</button>':'<p class="mut">Sem escolha, aparecem todas.</p>'}</section>`;
+
+/* ---------- Cardápio do dia ---------- */
+const SL={cm:['Café da manhã','cafe'],lm:['Lanche da manhã','lanche'],al:['Almoço','almoco'],lt:['Lanche da tarde','lanche'],ja:['Jantar','jantar'],ce:['Ceia','cafe']};
+const DIA={2:'al ja',3:'cm al ja',4:'cm al lt ja',5:'cm lm al lt ja',6:'cm lm al lt ja ce'};
+const nRef=ks=>Math.max(0,...ks.map(k=>+k.r||0));
+const opRef=v=>'<option value="">Escolha</option>'+Object.keys(DIA).map(n=>`<option value="${n}" ${+v===+n?'selected':''}>${n} refeições</option>`).join('');
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+function cardapio(ks){const n=nRef(ks);if(!DIA[n])return [];const L=lista(true),chave=hoje()+'|2|'+S.sel;if(S.dia?.k!==chave)S.dia={k:chave,e:{}};const u=new Set,sl=DIA[n].split(' ');
+ const vale=(x,id)=>L.find(r=>r.id===id&&r.m.includes(SL[x][1]));
+ for(const x of sl)if(vale(x,S.dia.e[x]))u.add(S.dia.e[x]);
+ return sl.map(x=>{let r=vale(x,S.dia.e[x]);const c=noNivel(L,x);if(!r){r=c.find(y=>!u.has(y.id))||c[0];if(r){u.add(r.id);S.dia.e[x]=r.id}}return {x,r,mais:c.length>1,fora:!!(r&&S.f.d&&dif(r)!==+S.f.d)}})}
+const faltaDia=D=>[...new Set(D.flatMap(d=>d.r?d.r.ing.filter(i=>!i.tem).map(i=>i.n):[]))];
+function telaDia(ks){const n=nRef(ks),D=cardapio(ks);
+ return `<section class="sec"><h2>${n?'Cardápio de hoje':'Quantas refeições no dia?'}</h2><p>${n?`${n} refeições para ${esc(falar(ks.map(nome)))}. Mudou a rotina? Toque em outro número.`:`Conte tudo que ${esc(falar(ks.map(nome)))} come em um dia, com os lanches. O cardápio sai completo.`}</p>
+ <div class="row" role="group" aria-label="Refeições no dia">${Object.keys(DIA).map(v=>chip('ref',v,v,n===+v?'on':'')).join('')}</div>
+ ${D.length?`<div class="dia">${D.map(({x,r,mais,fora})=>`<div class="d"><h3>${SL[x][0]}</h3>${r?`<button class="dr" data-a="abre" data-v="${r.id}">${foto(r)}<span><b>${esc(r.n)}</b><br><span class="mut">${NV[dif(r)][0]}, ${r.t} min${fora?`. Sem outra opção de nível ${NV[S.f.d][0].toLowerCase()} neste horário`:''}</span><br><span class="${r.falta?'mut':'ok'}">${r.falta?'Falta '+esc(falar(r.ing.filter(i=>!i.tem).map(i=>i.n.toLowerCase()))):'Tem tudo em casa'}</span></span></button>${mais?`<button class="lk" data-a="troca" data-v="${x}">Trocar</button>`:''}`:'<p class="mut">Nenhuma receita pronta serve aqui. Ofereça uma fruta que já está liberada, amassada ou picada conforme a idade.</p>'}</div>`).join('')}</div>
+ <p class="row">${faltaDia(D).length?'<button class="b" data-a="diafalta">Pôr o que falta do dia na lista</button>':''}<button class="b2" data-a="diacopia">Copiar cardápio</button></p>${minM(ks)<24?'<p class="mut">O leite materno ou a fórmula continuam fora desta conta.</p>':''}`:''}</section>`}
+
+/* ---------- Telas ---------- */
+const chip=(a,v,t,c='')=>`<button class="c ${c}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${!!c}">${esc(t)}</button>`;
+const foto=r=>{const own=ls.g('foto:'+r.id);const s=own||(r.p?`f/${r.p}.jpg`:'');return s?`<img class="im" src="${esc(s)}" alt="${esc(own?'Sua foto de '+r.n:'Foto de prato parecido com '+r.n)}" loading="lazy">`:'<span class="im"></span>'};
+const falar=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+
+const V={
+crianca(){if(!S.kids.length)return `<section class="sec"><h2>Quem vai comer?</h2><div class="steps"><div><label for="nk">Nome ou apelido da criança</label><input id="nk" maxlength="30" autocomplete="off"></div><div><label for="nd">Data de nascimento</label><input id="nd" type="date"></div><div><label for="nr">Quantas refeições faz no dia, com lanches?</label><select id="nr">${opRef(4)}</select></div></div><p class="mut">A idade define os cortes e o que ainda não deve ser servido.</p><button class="b" data-a="addk">Começar</button></section>`;
+ const k=K(),m=meses(k);
+ return `<section class="sec"><h2>${esc(nome(k))}</h2><div class="steps"><div><label for="kn">Nome ou apelido</label><input id="kn" data-k="n" maxlength="30" value="${esc(k.n)}"></div><div><label for="kd">Data de nascimento</label><input id="kd" type="date" data-k="d" value="${esc(k.d)}"></div><div><label for="kr">Quantas refeições faz no dia, com lanches?</label><select id="kr" data-k="r">${opRef(k.r)}</select></div><div><label for="mn">Quem cozinha (mãe, pai, avó...)</label><input id="mn" data-mae maxlength="30" placeholder="Mãe" value="${esc(S.mae.n)}"></div></div>
+ ${m===null?'<p class="no">Preencha a data de nascimento para liberar as receitas.</p>':''}</section>
+ <section class="sec"><h2>Alergias e intolerâncias</h2><p>O que for marcado sai de todas as receitas, também com outros nomes (leite tira queijo, manteiga e iogurte).</p><div class="row">${Object.keys(AL).map(a=>chip('al',a,AL[a].n,k.al?.[a]?'n':'')).join('')}</div>
+ <label for="kb">Outras coisas que não pode</label><input id="kb" data-k="ban" placeholder="Ex.: kiwi, corante, pimenta" value="${esc(k.ban||'')}"><p class="mut">Separe por vírgulas.</p></section>
+ <section class="sec"><h2>Pode e não pode</h2><p>Escolha a marca e toque nos alimentos.</p><div class="row" role="group" aria-label="Marca">${chip('br',-1,'Marcar: não pode',ui.brush===-1?'n':'')}${chip('br',1,'Marcar: pode',ui.brush===1?'y':'')}</div>
+ ${Object.keys(G).map(g=>`<h3 style="margin:18px 0 8px">${G[g]}</h3><div class="row">${ids.filter(i=>F[i].g===g).map(i=>{const b=barrado(i,[k]);return chip('can',i,F[i].n,b?'n':k.can?.[i]===1?'y':'')}).join('')}</div>`).join('')}
+ <p><button class="b2" data-a="canall">Marcar o resto como pode</button></p></section>
+ <section class="sec row"><button class="b" data-a="tab" data-v="casa">Continuar: o que tem em casa</button><button class="b2" data-a="more">Adicionar outra criança</button><button class="lk" data-a="delk">${ui.delk?'Toque de novo para apagar '+esc(nome(k)):'Apagar '+esc(nome(k))}</button></section>`},
+casa(){const n=Object.keys(S.pan).filter(i=>S.pan[i]).length;
+ return `<section class="sec"><h2>O que tem em casa?</h2><p>${n?`${n} ${n===1?'item marcado':'itens marcados'}. `:''}Toque em tudo que está na geladeira, na fruteira e no armário.</p><div class="row"><button class="b2" data-a="basico">Marcar despensa básica</button>${n?'<button class="lk" data-a="limpa">Desmarcar tudo</button>':''}</div>
+ ${Object.keys(G).map(g=>`<h3 style="margin:18px 0 8px">${G[g]}</h3><div class="row">${ids.filter(i=>F[i].g===g).map(i=>chip('pan',i,F[i].n,S.pan[i]?'on':'')).join('')}</div>`).join('')}
+ <label for="ex">Tem mais alguma coisa?</label><div class="row" style="flex-wrap:nowrap"><input id="ex" placeholder="Ex.: quinoa, inhame"><button class="b" data-a="ext">Pôr</button></div><div class="row" style="margin-top:8px">${S.ext.map((e,i)=>chip('dext',i,e+'  ×','on')).join('')}</div></section>
+ <section class="sec"><h2>Lista de compras</h2>${S.shop.length?`<p>Toque no que já comprou: vai direto para "em casa".</p><div class="row">${S.shop.map((x,i)=>chip('buy',i,x)).join('')}</div><p><button class="b2" data-a="cpshop">Copiar lista</button></p>`:'<p class="mut">Vazia. O que faltar em uma receita pode vir para cá com um toque.</p>'}</section>
+ <section class="sec"><button class="b" data-a="tab" data-v="gostos">Continuar: pesquisa de gosto</button></section>`},
+gostos(){const k=K();if(!k)return semCrianca();const L=ui.who==='k'?k.l:S.mae.l,qs=ids.filter(i=>F[i].g!=='tem'&&!barrado(i,[k])),q=qs[ui.qi%qs.length],fez=qs.filter(i=>L[i]!==undefined).length,quem=ui.who==='k'?nome(k):mae();
+ const op=[[3,'Ama'],[2,'Come'],[1,'Não gosta'],[0,'Nunca provou']],J=ui.who==='k'?{macio:'Comida macia',crocante:'Crocante',cremoso:'Cremoso',separado:'Tudo separado no prato',mao:'Comer com a mão',molho:'Com molho'}:{rapido:'Receita rápida',panela:'Uma panela só',airfryer:'Tenho airfryer',congela:'Que dê para congelar',barato:'Que gaste pouco',noforno:'Não tenho forno',noliq:'Não tenho liquidificador'},jj=ui.who==='k'?(k.j||{}):S.mae.j;
+ return `<section class="sec"><h2>Pesquisa de gosto</h2><div class="row" style="margin-top:10px">${chip('who','k',nome(k),ui.who==='k'?'on':'')}${chip('who','m',mae(),ui.who==='m'?'on':'')}</div>
+ <div class="quiz"><div>${esc(quem)} e...</div><h2>${esc(F[q].n)}</h2><div class="g">${op.map(([v,t])=>`<button data-a="q" data-v="${v}" class="${L[q]===v?'on':''}">${t}</button>`).join('')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="lk" style="color:inherit" data-a="qi" data-v="-1">Voltar</button><button class="lk" style="color:inherit" data-a="qi" data-v="1">Pular</button></div></div>
+ <div class="bar"><i style="width:${100*fez/qs.length}%"></i></div><p>${fez} de ${qs.length} respondidos. Pode parar quando quiser.</p></section>
+ <section class="sec"><h2>Jeito de ${ui.who==='k'?'comer':'cozinhar'}</h2><div class="row" style="margin-top:10px">${Object.keys(J).map(j=>chip('j',j,J[j],jj[j]?'on':'')).join('')}</div></section>
+ <section class="sec"><h2>Respostas de ${esc(quem)}</h2>${op.map(([v,t])=>{const a=qs.filter(i=>L[i]===v);return a.length?`<h3 style="margin:14px 0 8px">${t}</h3><div class="row">${a.map(i=>chip('go',i,F[i].n)).join('')}</div>`:''}).join('')||'<p class="mut">Aparecem aqui conforme você responde. Toque em uma para mudar.</p>'}</section>
+ <section class="sec"><button class="b" data-a="tab" data-v="receitas">Ver receitas</button></section>`},
+receitas(){const ks=kidsOn();if(!ks.length)return semCrianca();if(ks.some(k=>meses(k)===null))return `<section class="sec"><h2>Falta a data de nascimento</h2><p>Sem a idade não dá para sugerir comida com segurança.</p><button class="b" data-a="tab" data-v="crianca">Preencher</button></section>`;
+ const m=minM(ks);if(m<6)return `<section class="sec"><h2>Ainda é cedo para comida</h2><p>Até os 6 meses, o Ministério da Saúde recomenda somente leite materno. Se o bebê usa fórmula, siga o pediatra. As receitas aparecem aqui quando ele completar 6 meses.</p></section>`;
+ if(ui.open)return detalhe(ui.open,ks);
+ const L=lista(),tudo=L.filter(r=>!r.falta).length,nv=novidades(ks);
+ return telaNivel()+telaDia(ks)+`<section class="sec"><h2>Receitas para ${esc(falar(ks.map(nome)))}</h2><p>${tudo?`${tudo===1?'1 receita dá':tudo+' receitas dão'} para fazer agora com o que tem em casa.`:'Nenhuma está completa com o que há em casa: veja o que falta em cada uma.'}</p>
+ <div class="row">${[['','Tudo'],['cafe','Café da manhã'],['almoco','Almoço'],['lanche','Lanche'],['jantar','Jantar']].map(([v,t])=>chip('fm',v,t,S.f.m===v?'on':'')).join('')}${chip('fs','','Só com o que tenho',S.f.so?'on':'')}</div>
+ ${L.length?`<p><button class="b" data-a="sorte">Escolha por mim</button></p>`:'<p class="note">Nenhuma receita pronta passou pelos filtros. Tire um filtro ou marque mais itens em casa.</p>'}
+ <div class="grid">${L.map(cartao).join('')}</div></section>
+
+ ${nv.length?`<section class="sec"><h2>Para experimentar nesta semana</h2><p>Um alimento novo por vez, sem obrigar. Pode ser preciso oferecer muitas vezes até a criança aceitar.</p><div class="steps">${nv.map(([a,b])=>`<div class="note"><h3>${esc(F[a].n)}</h3><p>${b?`Sirva um pedacinho ao lado de ${esc(low(b))}, de que ${esc(nome(ks[0]))} já gosta.`:'Sirva um pedacinho ao lado de uma comida conhecida.'}</p><button class="b2" data-a="shop" data-v="${esc(F[a].n)}">${S.pan[a]?'Já tem em casa':'Pôr na lista de compras'}</button></div>`).join('')}</div></section>`:''}`},
+salvas(){const ks=kidsOn();if(ui.open)return detalhe(ui.open,ks);
+ return `<section class="sec"><h2>Receitas salvas</h2>${S.saved.length?`<div class="grid">${S.saved.map(cartao).join('')}</div>`:'<p>Abra uma receita e toque em Salvar para guardar aqui.</p><button class="b" data-a="tab" data-v="receitas">Ver receitas</button>'}</section>
+ ${S.hist.length?`<section class="sec"><h2>O que já foi feito</h2><ul class="ing">${S.hist.slice(-15).reverse().map(h=>`<li><span>${esc(h.n)}<br><span class="mut">${new Date(h.ts).toLocaleDateString('pt-BR')}</span></span><b>${{3:'Adorou',2:'Comeu',1:'Recusou'}[h.v]}</b></li>`).join('')}</ul></section>`:''}`}};
+const semCrianca=()=>'<section class="sec"><h2>Primeiro, quem vai comer?</h2><p>Cadastre a criança para montar as receitas dela.</p><button class="b" data-a="tab" data-v="crianca">Cadastrar</button></section>';
+const textos=r=>[r.n,r.why||'',r.tip||'',...r.ing.map(i=>i.n+' '+(i.u||'')),...r.s];
+const temEm=n=>{const x=norm(n);return ids.some(i=>S.pan[i]&&F[i].k.some(k=>plural(k)?.test(x)))||S.ext.some(e=>plural(e)?.test(x))||/^(agua|sal)\b/.test(x)};
+const refaz=r=>{r.ing.forEach(i=>i.tem=i.id?!!S.pan[i.id]:temEm(i.n));r.falta=r.ing.filter(i=>!i.tem).length;return r};
+const cartao=r=>`<button class="r" data-a="abre" data-v="${esc(r.id)}">${foto(r)}<div><h3>${esc(r.n)}</h3><span class="${r.falta?'mut':'ok'}"><b>${r.falta?'Falta '+esc(falar(r.ing.filter(i=>!i.tem).map(i=>i.n.toLowerCase()))):'Tem tudo em casa'}</b></span><br><span class="mut">${NV[dif(r)][0]} · ${esc(r.t)} min${r.ama?.length?' · tem '+esc(falar(r.ama.slice(0,2)))+', que ama':''}${r.nov?.length?' · novidade: '+esc(r.nov[0]):''}</span></div></button>`;
+function novidades(ks){const c=ids.filter(i=>!['tem','lat'].includes(F[i].g)&&!barrado(i,ks)&&ks.some(k=>k.l?.[i]===0)&&!(minM(ks)<48&&i==='uva')),am=ids.filter(i=>ks[0].l?.[i]===3&&!barrado(i,ks));return c.slice(0,3).map((i,n)=>[i,am.find(a=>F[a].g===F[i].g)||am[n%Math.max(1,am.length)]])}
+function detalhe(r,ks){refaz(r);const m=minM(ks),por=ui.por||r.por,x=por/r.por,ruim=ks.length?problemas([...textos(r)],ks).concat(r.ing.filter(i=>i.id&&barrado(i.id,ks)).map(i=>i.n)):[];
+ const duv=ks.filter(k=>Object.values(k.can||{}).includes(1)).flatMap(k=>r.ing.filter(i=>i.id&&k.can?.[i.id]===undefined).map(i=>i.n.toLowerCase())),sv=S.saved.some(s=>s.id===r.id),own=ls.g('foto:'+r.id);
+ return `<article class="det sec"><button class="lk" data-a="fecha">Voltar às receitas</button>${ruim.length?`<div class="note bad"><b class="no">Não sirva para ${esc(falar(ks.map(nome)))}.</b> Esta receita bate com: ${esc(falar([...new Set(ruim)]))}.</div>`:''}
+ <div class="top"><div>${foto(r)}<p class="mut">${own?'Sua foto.':r.p?'Foto ilustrativa de um prato parecido.':''} <label class="lk" style="display:inline;margin:0;cursor:pointer" for="ft">${own?'Trocar foto':'Pôr a foto do seu prato'}</label><input id="ft" type="file" accept="image/*" data-foto="${esc(r.id)}" style="position:absolute;width:1px;min-height:1px;height:1px;opacity:0;padding:0"></p></div>
+ <div><h1 style="font-size:36px">${esc(r.n)}</h1><p><b>${NV[dif(r)][0]}</b>, ${esc(r.t)} minutos${r.why?'. '+esc(r.why):''}</p><div class="row"><button class="b" data-a="cook">Cozinhar passo a passo</button><button class="b2" data-a="salva">${sv?'Salva':'Salvar'}</button><button class="b2" data-a="copia">Copiar</button></div></div></div>
+ <div class="steps" style="margin-top:20px"><div><h2>Ingredientes</h2><div class="row" style="margin-top:8px"><button class="c" data-a="por" data-v="-1" aria-label="Menos porções">−</button><b>${por} ${por===1?'porção':'porções'}</b><button class="c" data-a="por" data-v="1" aria-label="Mais porções">+</button></div>
+ <ul class="ing">${r.ing.map(i=>`<li><span>${esc(i.n)}${i.tem?'':' <b class="no">falta</b>'}${!i.tem&&i.alt?.length?`<br><span class="mut">ou ${esc(falar(i.alt.map(low)))}</span>`:''}</span><b>${esc([fr(i.q*x),i.u].filter(Boolean).join(' '))}</b></li>`).join('')}</ul>${r.falta?'<button class="b2" data-a="faltam">Pôr o que falta na lista de compras</button>':''}</div>
+ <div><h2>Modo de fazer</h2><ol class="p">${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></div>
+ ${ks.length?`<div class="note"><h3>Como servir para ${esc(falar(ks.map(k=>nome(k)+' ('+idade(meses(k))+')')))}</h3><p>${corte(m)}</p><p>${m<24?'Pouquíssimo sal e nada de açúcar ou mel.':'Pouco sal: use alho, cebola e ervas para dar sabor.'} Criança sentada e com um adulto por perto enquanto come.</p>${Object.keys(Object.assign({},...ks.map(k=>k.al||{}))).length?'<p><b>Alergia:</b> confira o rótulo de cada produto ("contém" e "pode conter") e use utensílios limpos.</p>':''}${duv.length?`<p>Confirme antes: ${esc(falar([...new Set(duv)]))} ainda não está marcado como "pode".</p>`:''}</div>`:''}
+ ${r.tip?`<p><b>Dica:</b> ${esc(r.tip)}</p>`:''}
+ <h2 style="margin-top:22px">Fez? Como foi?</h2><p>A resposta melhora as próximas sugestões.</p><div class="row">${chip('foi',3,'Adorou')}${chip('foi',2,'Comeu')}${chip('foi',1,'Recusou')}</div></article>`}
+
+/* ---------- Prato ---------- */
+{const D=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+$('p-cer').innerHTML='<ellipse cx="146" cy="104" rx="52" ry="38" fill="#fff" stroke="#e8dcc0" stroke-width="2"/>'+D(34,i=>{const a=i*2.4,r=Math.sqrt(i/34);return `<ellipse cx="${146+44*r*Math.cos(a)}" cy="${104+31*r*Math.sin(a)}" rx="7" ry="2.8" transform="rotate(${i*47} ${146+44*r*Math.cos(a)} ${104+31*r*Math.sin(a)})" fill="${i%3?'#fffdf4':'#f3e6c6'}" stroke="#dfcfa6" stroke-width=".8"/>`});
+$('p-fei').innerHTML='<ellipse cx="238" cy="104" rx="42" ry="36" fill="#5b2314"/>'+D(15,i=>{const a=i*2.4,r=Math.sqrt(i/15);const x=238+32*r*Math.cos(a),y=104+26*r*Math.sin(a);return `<g transform="rotate(${i*50} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="#8d3b22"/><ellipse cx="${x-2}" cy="${y-2}" rx="4" ry="1.6" fill="#c9785a"/></g>`});
+$('p-car').innerHTML='<path d="M100 186c-6-24 18-34 38-28 16-10 44-2 44 20 6 20-14 36-36 32-22 8-44-4-46-24z" fill="#fff" stroke="#eadcc0" stroke-width="2"/><path d="M104 192c6 14 24 20 42 15 16 2 32-6 35-20-6 10-20 14-34 12-16 4-34 2-43-7z" fill="#f0e2c4"/><circle cx="140" cy="183" r="16" fill="#ffb01f"/><ellipse cx="135" cy="177" rx="5" ry="3" fill="#ffe08a"/>';
+$('p-leg').innerHTML='<path d="M224 212l6-24 12 0 4 24z" fill="#a6cf6a"/><circle cx="222" cy="180" r="14" fill="#3f8f3a"/><circle cx="238" cy="170" r="17" fill="#57a84a"/><circle cx="254" cy="181" r="14" fill="#3f8f3a"/><circle cx="234" cy="165" r="5" fill="#86c96f"/>'+D(3,i=>`<circle cx="${204+i*4-(i%2)*8}" cy="${178+i*17}" r="10" fill="#ff8a1f" stroke="#d9660a" stroke-width="2"/><circle cx="${204+i*4-(i%2)*8}" cy="${178+i*17}" r="4" fill="#ffb35c"/>`);
+$('p-fru').innerHTML='<circle cx="366" cy="222" r="33" fill="#ff9a1f"/><circle cx="366" cy="222" r="28" fill="#fff0c9"/>'+D(8,i=>`<path d="M366 222l-8-24q8-5 16 0z" transform="rotate(${i*45} 366 222)" fill="#ffab38"/>`)}
+const PL={cer:[146,107,'arroz e raízes'],fei:[238,107,'feijões'],car:[141,188,'carnes e ovos'],leg:[232,192,'legumes'],fru:[366,227,'frutas']};
+function prato(){let l='';for(const g in PL){const on=ids.some(i=>F[i].g===g&&S.pan[i]);$('p-'+g).setAttribute('class',on?'':'off');if(!on)l+=`<text x="${PL[g][0]}" y="${PL[g][1]}" fill="#77505f">${PL[g][2]}</text>`}$('plab').innerHTML=l;
+ const f=Object.keys(PL).filter(g=>!ids.some(i=>F[i].g===g&&S.pan[i]));$('frase').textContent=f.length===5?'Diga o que pode, o que tem em casa e do que a criança gosta. A receita sai pronta.':f.length?'Para o prato ficar completo, falta em casa: '+falar(f.map(g=>PL[g][2]))+'.':'Prato completo: há um pouco de cada grupo em casa.'}
+
+/* ---------- Desenhar ---------- */
+const N=[['crianca','Criança','<circle cx="12" cy="8" r="4.5"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'],['casa','Em casa','<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 10h12M9 6v1.5M9 13v3"/>'],['gostos','Gostos','<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>'],['receitas','Receitas','<path d="M4 11h16a8 8 0 0 1-16 0zM9 4v3M13 3v4M17 4v3"/>'],['salvas','Salvas','<path d="M6 3h12v18l-6-4-6 4z"/>']];
+function draw(top){const big=ui.tab==='casa'||!S.kids.length;$('hd').classList.toggle('big',big);$('prato').style.display=big?'':'none';$('frase').hidden=!big;prato();
+ $('kids').innerHTML=S.kids.length?S.kids.map((k,i)=>chip('sel',i,nome(k)+(meses(k)===null?'':', '+idade(meses(k))),S.sel===i||(S.kids.length===1)?'on':'')).join('')+(S.kids.length>1?chip('sel','all','Todos juntos',S.sel==='all'?'on':''):''):'';
+ $('nav').innerHTML=N.map(([i,t,s])=>`<button data-a="tab" data-v="${i}" class="${ui.tab===i?'on':''}" ${ui.tab===i?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${t}</button>`).join('');
+ $('m').innerHTML=V[ui.tab]();if(top)scrollTo(0,0)}
+function ir(t){if(!V[t])t='crianca';ui.tab=t;ui.open=null;ui.delk=0;if(location.hash!=='#'+t)location.hash=t;draw(1)}
+
+/* ---------- Modo cozinha ---------- */
+let ck=null,tk=0;
+function cozinha(){if(!ck){$('ck').innerHTML='';clearInterval(tk);return}const s=ck.r.s[ck.i],mm=/(\d+)(?: a (\d+))? minutos?/.exec(s),n=mm?+(mm[2]||mm[1]):0,left=ck.end?Math.max(0,Math.ceil((ck.end-Date.now())/1000)):0;
+ $('ck').innerHTML=`<div class="cook" role="dialog" aria-modal="true" aria-label="Passo a passo"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(ck.r.n)}: passo ${ck.i+1} de ${ck.r.s.length}</b><button class="lk" style="color:inherit" data-a="ckx">Sair</button></div><p class="big">${esc(s)}</p>${n?`<div style="margin-bottom:18px">${ck.end?`<div class="t" id="tt" role="timer">${rel(left)}</div><button class="lk" style="color:inherit;padding-left:0" data-a="ckt" data-v="0">Cancelar timer</button>`:`<button class="b2" style="color:inherit;border-color:currentColor" data-a="ckt" data-v="${n}">Marcar ${n} min</button>`}</div>`:''}<div class="row"><button class="b2" style="flex:1;color:inherit;border-color:currentColor" data-a="cki" data-v="-1" ${ck.i?'':'disabled'}>Anterior</button><button class="b" style="flex:2" data-a="cki" data-v="1">${ck.i<ck.r.s.length-1?'Próximo passo':'Pronto, terminei'}</button></div></div>`}
+const rel=s=>s?String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):'Tempo!';
+
+/* ---------- Claude ---------- */
+let abort=null;
+const FOTOS='panqueca, biscoito, muffin, omelete, brocolis (massa gratinada com brócolis), macarrao (com carne), escondidinho, pure (com feijão), arroz (mexido com carne e legumes), almondega, crepioca, creme (sopa clara), homus, abacate, palitos (batata-doce assada), vitamina, mingau, grao (ensopado com arroz), mexido (ovo com tomate), pizza, frango (tiras douradas), raspadinha, arrozdoce, sopa (feijão com couve), pate, abobrinha (recheada), pao, rolinho (de canela), bolo (simples, amarelo), tortafruta (trançada), quiche, tortasal (recheada com folhas), lasanha, bolocarne, ensopado, tomates (recheados), pizzacaseira, forno (macarrão gratinado)';
+async function inventar(){const ks=kidsOn();ui.busy=true;ui.aiMsg='';draw();let sm=null;try{sm=await window.claude?.use?.('sample')}catch{}
+ if(!sm){ui.busy=false;ui.aiMsg='Para inventar receitas é preciso abrir esta página no Claude com a conta conectada. As receitas prontas acima continuam funcionando.';return draw()}
+ const nm=(o,v)=>ids.filter(i=>o?.[i]===v).map(low).join(', ')||'nenhum informado',al=ks.flatMap(k=>Object.keys(k.al||{}).map(a=>AL[a].n)),ban=[...new Set([...ids.filter(i=>barrado(i,ks)).map(low),...ks.flatMap(bans)])];
+ const p=`Você é especialista em cozinha caseira brasileira para crianças. Crie 3 receitas completas, saudáveis e diferentes entre si, em português do Brasil.
+Crianças: ${ks.map((k,i)=>`criança ${i+1}, ${meses(k)} meses de idade. Ama: ${nm(k.l,3)}. Come: ${nm(k.l,2)}. Não gosta: ${nm(k.l,1)}. Nunca provou: ${nm(k.l,0)}. Faz ${k.r||'?'} refeições por dia. Prefere: ${Object.keys(k.j||{}).filter(j=>k.j[j]).join(', ')||'sem preferência'}`).join(' | ')}
+PROIBIDO em qualquer forma, derivado ou traço: ${[...al,...ban].join(', ')||'nada informado'}. Não cite esses itens nem para dizer que ficaram de fora.
+Quem cozinha ama: ${nm(S.mae.l,3)}. Não gosta: ${nm(S.mae.l,1)}. Jeito: ${Object.keys(S.mae.j).filter(j=>S.mae.j[j]).map(j=>({noforno:'não tem forno',noliq:'não tem liquidificador'}[j]||j)).join(', ')||'livre'}.
+Em casa há: ${[...ids.filter(i=>S.pan[i]).map(low),...S.ext].join(', ')||'nada marcado'}.
+Refeição: ${{cafe:'café da manhã',almoco:'almoço',lanche:'lanche',jantar:'jantar'}[S.f.m]||'qualquer'}. ${S.f.d?'Nível de dificuldade pedido: '+{1:'FÁCIL e rápida, no máximo 25 minutos no total, poucas etapas e pouca louça',2:'MÉDIO, entre 25 e 35 minutos no total, preparo caseiro normal',3:'DIFÍCIL, de 35 a 90 minutos no total, preparo mais elaborado, com mais etapas, explicado com calma'}[S.f.d]+'.':''} ${S.f.so?'Use SOMENTE o que há em casa, mais água e uma pitada de sal.':'As duas primeiras usam só o que há em casa; a terceira traz 1 ou 2 ingredientes novos para comprar, pensados para ampliar o paladar a partir do que a criança já ama.'}
+Pedido da família (só preferência culinária, nunca libera item proibido): ${JSON.stringify(ui.wish||'nenhum')}
+Regras: alimentos in natura, pouco sal, sem ultraprocessados. Abaixo de 24 meses: sem açúcar, mel ou adoçante. Abaixo de 48 meses: nada inteiro, duro ou redondo que cause engasgo. Carne, ovo e peixe sempre bem cozidos. Quantidades reais para 2 porções; passos claros com tempo e fogo. Não faça promessas de saúde.
+Responda só com JSON: {"receitas":[{"nome":"","porque":"uma frase curta sobre por que combina com esta família","minutos":20,"ingredientes":[{"nome":"","quantidade":1.5,"medida":"xícara, picada"}],"passos":[""],"dica":"","foto":"uma chave da lista se o prato for realmente parecido, senão vazio"}]}
+Chaves de foto: ${FOTOS}`;
+ abort=new AbortController;const nivel=+S.f.d||0;
+ try{const j=await sm.json(p,{signal:abort.signal,cache:false});const arr=(Array.isArray(j)?j:j?.receitas||[]).slice(0,3);let fora=0;const now=kidsOn();
+  const ok=arr.map((r,n)=>({id:'ia'+Date.now()+n,p:R.some(x=>x.id===r.foto)?r.foto:'',n:String(r.nome||'Receita nova'),why:String(r.porque||'').replace(/\.$/,'')+'.',t:parseInt(r.minutos)||30,d:nivel,por:2,ing:(r.ingredientes||[]).map(i=>({n:String(i.nome||''),q:+i.quantidade||0,u:String(i.medida||'')})),s:(r.passos||[]).map(String),tip:String(r.dica||'')})).filter(r=>{if(!r.ing.length||!r.s.length)return false;if(problemas(textos(r),now).length){fora++;return false}return true}).map(refaz);
+  ui.ai=[...ok,...ui.ai].slice(0,12);ui.aiMsg=ok.length?(fora?`${fora===1?'1 receita foi descartada':fora+' receitas foram descartadas'} por citar algo que não pode.`:''):'As receitas criadas citavam algo que não pode e foram descartadas. Tente de novo.';ui.ok=ok.length}
+ catch(e){ui.aiMsg=e?.name==='AbortError'||abort.signal.aborted?'Parado.':e?.code==='rate_limited'?'O limite de uso foi atingido. Tente mais tarde; as receitas prontas continuam funcionando.':e?.code==='not_granted'?'A página não recebeu permissão para usar o Claude.':'Não deu certo desta vez. Tente de novo em instantes.'}
+ ui.busy=false;if(ui.tab==='receitas'&&!ui.open){draw();if(ui.ok)$('novas')?.scrollIntoView({block:'start'})}else if(ui.ok)toast('Receitas novas prontas em Receitas')}
+
+/* ---------- Ações ---------- */
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiado')}catch{toast('Não foi possível copiar')}};
+const comprar=a=>{let n=0;for(const x of a)if(!S.shop.includes(x)){S.shop.push(x);n++}save();toast(n?'Na lista de compras':'Já estava na lista')};
+const A={
+tab:v=>ir(v),sel(v){S.sel=v==='all'?v:+v;ui.qi=0;ui.delk=0;ui.open=null;save();draw()},
+addk(){const n=$('nk').value.trim(),d=$('nd').value;if(!n)return $('nk').focus();S.kids.push({n,d,r:$('nr').value,al:{},can:{},ban:'',l:{},j:{}});S.sel=S.kids.length-1;save();draw(1)},
+more(){S.kids.push({n:'',d:'',al:{},can:{},ban:'',l:{},j:{}});S.sel=S.kids.length-1;save();draw(1);$('kn').focus()},
+delk(){if(!ui.delk){ui.delk=1;return draw()}ui.delk=0;S.kids.splice(S.kids.indexOf(K()),1);S.sel=0;save();draw(1)},
+al(v){const k=K();k.al[v]?delete k.al[v]:k.al[v]=1;save();draw()},br(v){ui.brush=+v;draw()},
+can(v){const k=K();if(k.can[v]===undefined&&barrado(v,[k]))return toast('Bloqueado por: '+barrado(v,[k]));k.can[v]===ui.brush?delete k.can[v]:k.can[v]=ui.brush;save();draw()},
+canall(){const k=K();ids.forEach(i=>{if(k.can[i]===undefined&&!barrado(i,[k]))k.can[i]=1});save();draw()},
+pan(v){S.pan[v]?delete S.pan[v]:S.pan[v]=1;save();draw()},basico(){BASICO.forEach(i=>S.pan[i]=1);save();draw()},limpa(){const o=S.pan;S.pan={};save();draw();toast('Tudo desmarcado')},
+ext(){const v=$('ex').value.split(/[,;]/).map(s=>s.trim().slice(0,40)).filter(Boolean);if(!v.length)return;v.forEach(x=>{const f=ids.find(i=>norm(F[i].n)===norm(x));if(f)S.pan[f]=1;else if(!S.ext.includes(x))S.ext.push(x)});save();draw()},dext(v){S.ext.splice(+v,1);save();draw()},
+buy(v){const x=S.shop.splice(+v,1)[0],f=ids.find(i=>F[i].n.toLowerCase()===x.toLowerCase());if(f)S.pan[f]=1;else S.ext.push(x);save();draw();toast(x+' agora está em casa')},cpshop:()=>copy('Lista de compras\n'+S.shop.map(x=>'- '+x).join('\n')),
+who(v){ui.who=v;ui.qi=0;draw()},qi(v){const k=K(),n=ids.filter(i=>F[i].g!=='tem'&&!barrado(i,[k])).length;ui.qi=(ui.qi+ +v+n)%n;draw()},
+q(v){const k=K(),qs=ids.filter(i=>F[i].g!=='tem'&&!barrado(i,[k])),L=ui.who==='k'?k.l:S.mae.l;L[qs[ui.qi%qs.length]]=+v;ui.qi=(ui.qi+1)%qs.length;save();draw()},
+go(v){const k=K();ui.qi=ids.filter(i=>F[i].g!=='tem'&&!barrado(i,[k])).indexOf(v);draw(1)},
+j(v){const o=ui.who==='k'?(K().j||={}):S.mae.j;o[v]?delete o[v]:o[v]=1;save();draw()},
+fm(v){S.f.m=v;save();draw()},fd(v){S.f.d=+v||0;if(S.dia)S.dia.e={};save();draw()},fs(){S.f.so=!S.f.so;save();draw()},
+ref(v){kidsOn().forEach(k=>k.r=v);save();draw()},
+troca(x){const ks=kidsOn(),L=noNivel(lista(true),x),em=DIA[nRef(ks)].split(' ').filter(y=>y!==x).map(y=>S.dia.e[y]),i=L.findIndex(r=>r.id===S.dia.e[x]);for(let j=1;j<L.length;j++){const r=L[(i+j)%L.length];if(!em.includes(r.id)||j===L.length-1){S.dia.e[x]=r.id;break}}save();draw()},
+diafalta(){comprar(faltaDia(cardapio(kidsOn())))},
+diacopia(){copy('Cardápio de '+hoje()+'\n'+cardapio(kidsOn()).map(d=>SL[d.x][0]+': '+(d.r?d.r.n:'fruta liberada')).join('\n'))},
+sorte(){const L=lista().slice(0,6);A.abre(L[Math.floor(Math.random()*L.length)].id)},
+abre(v){const r=(ui.tab==='salvas'?S.saved:[...ui.ai,...lista(true)]).find(x=>x.id===v);if(!r)return;ui.back=scrollY;ui.open=JSON.parse(JSON.stringify(r));ui.por=0;draw(1)},
+fecha(){ui.open=null;draw();scrollTo(0,ui.back)},por(v){ui.por=Math.min(12,Math.max(1,(ui.por||ui.open.por)+ +v));draw()},
+salva(){const i=S.saved.findIndex(s=>s.id===ui.open.id);if(i>=0)S.saved.splice(i,1);else S.saved=[JSON.parse(JSON.stringify(ui.open)),...S.saved].slice(0,60);save();draw();toast(i>=0?'Tirada das salvas':'Receita salva')},
+copia(){const r=ui.open,x=(ui.por||r.por)/r.por;copy(`${r.n} (${r.t} min, ${ui.por||r.por} porções)\n\nIngredientes\n${r.ing.map(i=>'- '+[i.n+':',fr(i.q*x),i.u].filter(Boolean).join(' ')).join('\n')}\n\nModo de fazer\n${r.s.map((s,i)=>i+1+'. '+s).join('\n')}${r.tip?'\n\nDica: '+r.tip:''}`)},
+faltam:()=>comprar(ui.open.ing.filter(i=>!i.tem).map(i=>i.n)),shop(v){const f=ids.find(i=>F[i].n===v);if(S.pan[f])return toast('Já tem em casa');comprar([v])},
+foi(v){S.hist=[...S.hist,{id:ui.open.id,n:ui.open.n,v:+v,ts:Date.now()}].slice(-60);save();toast('Anotado. Obrigado!')},
+ia:()=>inventar(),stop(){abort?.abort()},
+cook(){ck={r:ui.open,i:0,end:0};cozinha()},ckx(){ck=null;cozinha()},
+cki(v){if(+v>0&&ck.i===ck.r.s.length-1){ck=null;cozinha();toast('Bom apetite!');return}ck.i=Math.max(0,ck.i+ +v);ck.end=0;clearInterval(tk);cozinha()},
+ckt(v){clearInterval(tk);ck.end=+v?Date.now()+v*60000:0;cozinha();if(+v)tk=setInterval(()=>{if(!ck)return clearInterval(tk);const l=Math.max(0,Math.ceil((ck.end-Date.now())/1000));if($('tt'))$('tt').textContent=rel(l);if(!l){clearInterval(tk);try{navigator.vibrate?.([400,200,400])}catch{}}},500)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='wi')ui.wish=t.value;else if(t.dataset.k){K()[t.dataset.k]=t.value;save()}else if('mae' in t.dataset){S.mae.n=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k||'mae' in t.dataset)setTimeout(()=>{const a=document.activeElement?.id;draw();if(a)$(a)?.focus()},150);
+ if(t.dataset.foto&&t.files[0]){const im=new Image,u=URL.createObjectURL(t.files[0]);im.onload=()=>{const s=Math.min(1,720/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const dd=c.toDataURL('image/jpeg',.72),rc=t.dataset.foto;ls.s('foto:'+rc,dd);SB.foto(U.id,rc,dd).then(()=>toast('Foto guardada'),()=>toast('Foto guardada só neste aparelho'));URL.revokeObjectURL(u);draw()};im.onerror=()=>toast('Não consegui abrir essa foto');im.src=u}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ex')A.ext();if(e.key==='Escape'&&ck)A.ckx()});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(V[t]&&t!==ui.tab)ir(t)});
+
+/* ---------- Início e sincronização na conta ---------- */
+const start=d=>{if(d?.S&&d.S.ts>=S.ts){S=d.S;Object.assign(ui,d.ui,{busy:false})}const h=location.hash.slice(1);if(V[h]&&h!==ui.tab)ui.tab=h;else if(!d?.S&&!h&&S.kids.length)ui.tab='receitas';draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,ui}));hot?.ready?hot.ready(start):start(hot?.data);
+const st=t=>$('sy').textContent=t;
+const r={async set(d){st('Salvando...');let error=null;try{await SB.guardar(U.id,d)}catch(e){error=e}st(error?'Sem conexão. Salvo neste aparelho; envio quando voltar.':'Tudo salvo na sua conta.');if(error)throw error}};
+async function puxar(){let d=null,error=null;try{d=await SB.ler(U.id)}catch(e){error=e}if(error)return st('Sem conexão. Salvo neste aparelho; envio quando voltar.');
+ if(d&&+d.ts!==base&&+d.ts!==S.ts&&!(ref&&+d.ts<S.ts)){try{S=Object.assign(novo(),JSON.parse(d.j))}catch{return}base=+d.ts;ls.s('cozinha',S);ls.s('cozinha-base',base);ref=r;if(!ui.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)){if(S.kids.length&&ui.tab==='crianca'&&!location.hash)ui.tab='receitas';draw()}st('Tudo salvo na sua conta.')}
+ else{ref=r;if(S.ts>+(d?.ts||0))push();else st('Tudo salvo na sua conta.')}}
+puxar();SB.fotos(U.id).catch(()=>[]).then(data=>{(data||[]).forEach(f=>{if(/^data:image\/jpeg;base64,/.test(f.dados))ls.s('foto:'+f.receita,f.dados)});if(data?.length&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))draw()});
+addEventListener('online',puxar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)puxar();else if(ref&&S.ts>base){clearTimeout(timer);push()}});
+if(/^localhost/.test(location.host))window.__t={R,F,AL,problemas,montar,barrado,lista,get S(){return S}};
+}
+</script><script src="fb-app.js"></script><script src="fb-auth.js"></script><script src="fb-firestore.js"></script><script src="config.js"></script>
+<script>
+{const $=i=>document.getElementById(i);let modo='entrar',dentro=false,sb=null;
+const T={entrar:['Entrar','Entrar','Criar conta'],criar:['Criar conta','Criar conta','Já tenho conta'],esqueci:['Recuperar senha','Enviar link por e-mail','Voltar'],nova:['Nova senha','Salvar nova senha','']};
+const msg=(t,ok)=>{$('le').textContent=t;$('le').className=ok?'ok':'no'};
+const mostra=m=>{modo=m;$('lt').textContent=T[m][0];$('lb').textContent=T[m][1];$('l1').textContent=T[m][2];$('lo').hidden=m==='nova';$('l2').hidden=m!=='entrar';$('ce').hidden=m==='nova';$('em').required=m!=='nova';$('cs').hidden=m==='esqueci';$('se').required=m!=='esqueci';$('ca').hidden=m!=='criar';$('ls').textContent=m==='entrar'?'Senha':'Senha (8 caracteres ou mais)';$('se').autocomplete=m==='entrar'?'current-password':'new-password';msg('')};
+const erro=e=>{const c=(e.code||'')+' '+(e.message||'');return /invalid-credential|wrong-password|user-not-found|invalid-login/i.test(c)?'E-mail ou senha não conferem.':/already-in-use/i.test(c)?'Já existe uma conta com esse e-mail. Toque em "Já tenho conta".':/invalid-email/i.test(c)?'Confira o e-mail digitado.':/too-many/i.test(c)?'Muitas tentativas. Espere alguns minutos.':/weak|password/i.test(c)?'Escolha uma senha mais forte, com 8 caracteres ou mais.':'Não deu certo. Confira a internet e tente de novo.'};
+const entra=u=>{if(dentro)return;dentro=true;$('lg').remove();for(const i of ['hh','m','nav','ft2'])$(i).hidden=false;$('ue').textContent=u.email;window.iniciar(u,sb)};
+$('l1').onclick=()=>mostra(modo==='entrar'?'criar':'entrar');$('l2').onclick=()=>mostra('esqueci');
+$('fm').onsubmit=async e=>{e.preventDefault();if(!sb)return msg('O sistema ainda não foi ligado ao banco de dados.');const email=$('em').value.trim(),password=$('se').value;if(modo==='criar'&&!$('ac').checked)return msg('Marque a autorização para continuar.');$('lb').disabled=true;msg('');
+ try{if(modo==='entrar')await au.signInWithEmailAndPassword(email,password);else if(modo==='criar')await au.createUserWithEmailAndPassword(email,password);else{try{await au.sendPasswordResetEmail(email)}catch(y){if(!/user-not-found/.test(y.code))throw y}msg('Se houver conta com esse e-mail, o link chega em instantes. Olhe também o spam.',1)}}catch(y){msg(erro(y))}
+ if($('lb'))$('lb').disabled=false};
+$('sair').onclick=async()=>{await au.signOut();location.hash='';location.reload()};
+let ap=0;$('ap').onclick=async()=>{if(!ap){ap=1;$('ap').textContent='Isto apaga tudo e não tem volta. Toque de novo para confirmar.';return}
+ const velha=Date.now()-Date.parse(au.currentUser.metadata.lastSignInTime)>240000;if(velha){ap=0;$('ap').textContent='Por segurança, saia, entre de novo e toque aqui em seguida.';return}
+ const id=au.currentUser.uid;window.APAGANDO=true;try{await sb.apagar(id);await au.currentUser.delete();try{for(const k of Object.keys(localStorage))if(k.startsWith(id+':'))localStorage.removeItem(k)}catch{}location.reload()}catch{window.APAGANDO=false;$('ap').textContent='Não deu certo. Tente de novo.';ap=0}};
+let au=null;
+if(CONFIG.apiKey){const A=firebase.initializeApp(CONFIG);au=A.auth();au.languageCode='pt-BR';const d=A.firestore(),doc=id=>d.collection('maes').doc(id),srv={source:'server'};
+ const prazo=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('tempo')),15000))]);
+ sb={ler:async id=>{const x=await doc(id).get(srv);return x.exists?x.data():null},guardar:(id,x)=>window.APAGANDO?Promise.resolve():prazo(doc(id).set({ts:x.ts,j:x.j})),fotos:async id=>(await doc(id).collection('fotos').get(srv)).docs.map(x=>({receita:x.id,dados:x.data().dados})),foto:(id,rc,dados)=>prazo(doc(id).collection('fotos').doc(rc).set({dados})),
+  apagar:async id=>{const f=await doc(id).collection('fotos').get(srv);for(const x of f.docs)await x.ref.delete();await doc(id).delete()}};
+ au.onAuthStateChanged(u=>{if(u&&!window.APAGANDO)entra({id:u.uid,email:u.email})})}
+}
+</script></body></html>

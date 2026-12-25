@@ -1,0 +1,2 @@
+// Identificação pública do projeto no Firebase. Quem protege os dados são as regras do banco (firestore.rules).
+window.CONFIG={apiKey:"AIzaSyDFTZNX1VTT86hFcA0Whv2YNKXw-ATOAmE",authDomain:"receita-para-os-pequenos.firebaseapp.com",projectId:"receita-para-os-pequenos",storageBucket:"receita-para-os-pequenos.firebasestorage.app",messagingSenderId:"1056098232990",appId:"1:1056098232990:web:b085569f948af72ff0e98f"};
